@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOSS SFT Turbo v1 · Eight-step image generation</title>
+  <meta name="description" content="Compare eight-step MOSS SFT Turbo with the 25-step teacher. Inspect image detail, timing and the effect of a second LoRA.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/charts.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body id="top">
+<header>
+  <div class="wrap row mast">
+    <a class="brand" href="#top"><span class="mark"></span>MOSS</a>
+    <nav id="nav" aria-label="Main"><a href="#speed">Speed</a><a href="#compare">Compare</a><a href="#precision">Precision</a><a href="#stack">Stacking</a><a href="#gallery">Gallery</a></nav>
+    <a class="cta small" href="#start">Quickstart <span>↘</span></a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main>
+  <div class="wrap hero">
+    <div class="cover">
+      <div class="label">Open weights <b>/</b> Apache-2.0</div>
+      <h1>MOSS SFT<br><em>Turbo</em> <sup>v1</sup></h1>
+      <p>An eight-step acceleration LoRA for MOSS Image SFT. From anime key art to 35mm portraits, with no extra style weights.</p>
+      <div class="actions"><button class="cta" id="play"><i class="play"></i>Run speed race</button>
+      <a class="link" href="#gallery">View gallery <span>↓</span></a></div>
+      <p class="hero-stats">2.81 s cold · 1.64 s warm · 8 steps · 11.79 GiB VRAM (W4A8 TE)</p>
+    </div>
+    <figure>
+      <div class="diptych" id="pair"></div>
+      <figcaption class="row"><span class="micro" id="pairLabel"></span><div class="actions arrows">
+        <button aria-label="Previous pair" id="prev">←</button><button aria-label="Next pair" id="next">→</button>
+      </div></figcaption>
+    </figure>
+  </div>
+  <section class="dark" id="speed">
+    <div class="wrap run">
+      <div>
+        <h2 class="label">Wall-clock race</h2>
+        <div class="big"><span id="fast"></span><em>s</em></div>
+        <p id="fastLabel">Turbo · 8 steps · Cold</p>
+        <p class="fine hardware"></p>
+      </div>
+      <div>
+        <div class="row toolbar"><div id="temps" class="tabs"></div><button id="replay" class="link">Start race ↗</button></div>
+        <div id="tracks"></div>
+        <p class="fine">Real-time replay of end-to-end timings at 1024 × 1024. The sample appears when Turbo finishes.</p>
+      </div>
+      <figure id="print"><div><img alt="A ceramicist shaping a vase"></div><figcaption class="micro">Pure Bare · Turbo</figcaption></figure>
+    </div>
+  </section>
+  <section class="wrap" id="compare">
+    <div class="intro"><div><div class="label">Image comparison</div><h2>Side by side</h2></div>
+      <p>Change the model above any frame. The linked loupe magnifies the same spot in every image.</p></div>
+    <div id="cases" class="tabs"></div>
+    <div class="row toolbar"><div id="views" class="tabs"></div><button class="outline" id="loupe" aria-pressed="false">2× loupe</button></div>
+    <div id="inspector"></div>
+    <p id="observation"></p>
+    <details><summary>All metrics and 95% confidence intervals</summary><div id="metrics"></div></details>
+  </section>
+  <section class="wrap" id="precision">
+    <div class="intro"><div><div class="label">Sub-LSB quantization</div><h2>Why keep it separate?</h2></div>
+    <p id="signal"></p></div>
+    <div id="chart"></div>
+    <div class="split">
+      <div><h3>What survives a merge?</h3><p id="erasure"></p><p id="rounding"></p>
+        <div class="tabs" id="subjects"></div><div id="merges" class="tabs"></div><p class="fine" id="detail"></p>
+      </div>
+      <figure><button class="photo" id="example" aria-label="Enlarge precision comparison"></button></figure>
+    </div>
+  </section>
+  <section class="wrap" id="stack">
+    <div class="intro"><div><div class="label">Unseen style LoRAs</div><h2>Adding a style</h2></div>
+      <p>These styles were held out of training. Compare each image with and without the extra LoRA, then check how much the image changed relative to the teacher.</p></div>
+    <div id="scenes" class="tabs"></div>
+    <div class="split stacker">
+      <div><div id="styles" class="tabs"></div><button class="photo" id="styled" aria-label="Enlarge style comparison"></button></div>
+      <div><div id="methods" class="tabs"></div><div id="ratios"></div><div id="cost"></div></div>
+    </div>
+    <details><summary>Four-seed diversity</summary><div id="spread"></div></details>
+  </section>
+  <section class="wrap" id="gallery">
+    <div class="intro"><div><div class="label">Image gallery</div><h2>Contact sheet</h2></div>
+      <p>Pure Bare uses Turbo alone. Each additional style links to its Civitai version and lists the strength used. Open a frame for its prompt and seed.</p></div>
+    <div id="filters" class="tabs"></div><div id="grid"></div>
+  </section>
+  <section id="start" class="dark">
+    <div class="wrap">
+      <div class="row"><h2 id="startHeading">Quickstart</h2><div class="tabs" id="language"></div></div>
+      <div id="guide"></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap row"><span class="micro">MOSS SFT Turbo v1 · Apache-2.0</span><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Image viewer"><button id="close" aria-label="Close image">×</button><div id="light"></div></dialog>
+</body>
+</html>

@@ -1,0 +1,381 @@
+{
+  "suite": "N=24: N=24 Multi-Genre Pure-SFW MOSS SFT Turbo v1 Quality Benchmark Manifest",
+  "count": 24,
+  "diversity_prompt_ids": [
+    "p01_portrait_amber_library",
+    "p06_barefoot_veranda",
+    "p12_photo_editorial_jazz",
+    "p16_typography_bookshop_sign",
+    "p19_unseen_niji_observatory",
+    "p23_unseen_dual_niji_sharp"
+  ],
+  "diversity_seeds": [
+    2026126000,
+    2026126001,
+    2026126002,
+    2026126003
+  ],
+  "delta_lora_prompt_ids": [
+    "p19_unseen_niji_observatory",
+    "p20_unseen_niji_lantern_alley",
+    "p21_unseen_realism_cafe_window",
+    "p22_unseen_realism_greenhouse",
+    "p23_unseen_dual_niji_sharp",
+    "p24_unseen_dual_realism_sharp"
+  ],
+  "prompts": [
+    {
+      "id": "p01_portrait_amber_library",
+      "genre": "portrait",
+      "width": 832,
+      "height": 1248,
+      "seed": 2026125001,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, text, logo, signature, artist name, jpeg artifact, photorealistic, real person, selfie, photograph, 3d render, extra fingers, fused fingers, missing fingers, backwards hand, extra hands, extra arms, malformed hands",
+      "diversity_rep": true,
+      "prompt": "Anime-style digital illustration of a woman archivist standing beside towering oak bookshelves in a vaulted library. Wearing a cream pleated blouse beneath a forest-green wool vest, her right hand cradles an open leather folio against her ribs while her left fingertip turns a gilded vellum page.\n\nEye-level medium portrait with brass reading ladders receding into deep depth; slanted late-afternoon sunbeams cut through tall arched windows, rim-lighting dust motes and her cheek against cool slate shadows.\n\nModern anime illustration with crisp dark linework, balanced expressive features, large gradient-iris eyes with layered highlights, glossy chestnut hair with fine strands, warm amber oak and muted forest green.",
+      "word_count": 104,
+      "lint_rc": 0,
+      "lint_out": "[PASS] {'width': 832, 'height': 1248, 'megapixels': 1.038, 'word_count': 104, 'paragraphs': 3, 'explicit_hands': 1}"
+    },
+    {
+      "id": "p02_portrait_neon_rain",
+      "genre": "portrait",
+      "width": 832,
+      "height": 1248,
+      "seed": 2026125002,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, text, logo, signature, artist name, jpeg artifact, photorealistic, real person, selfie, photograph, 3d render, extra fingers, fused fingers, missing fingers, backwards hand, extra hands, extra arms, malformed hands",
+      "diversity_rep": false,
+      "prompt": "Anime-style digital illustration of a woman courier pausing beneath a glass station awning during an evening downpour. Dressed in a charcoal waterproof trench coat and burgundy scarf, her right hand grips the curved wooden handle of a folded clear umbrella while her left hand stays tucked inside her coat pocket.\n\nSlightly low-angle close three-quarter portrait framed by wet steel columns and blurred street traffic; cyan signage glow reflects along her coat lapel while warm tungsten storefront light illuminates her face.\n\nModern anime illustration with clean expressive ink lines, balanced anime features, vivid reflective eyes with layered highlights, sleek rain-damp black bob hair, cool midnight teal balanced by warm amber.",
+      "word_count": 109,
+      "lint_rc": 0,
+      "lint_out": "[PASS] {'width': 832, 'height': 1248, 'megapixels': 1.038, 'word_count': 109, 'paragraphs': 3, 'explicit_hands': 2}"
+    },
+    {
+      "id": "p03_hands_violin_bridge",
+      "genre": "complex_hands",
+      "width": 1024,
+      "height": 1024,
+      "seed": 2026125003,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, text, logo, signature, artist name, jpeg artifact, photorealistic, real person, selfie, photograph, 3d render, extra fingers, fused fingers, missing fingers, backwards hand, extra hands, extra arms, malformed hands",
+      "diversity_rep": false,
+      "prompt": "Anime-style digital illustration of a woman violinist playing on a rain-damp stone bridge over a quiet canal at blue hour. She wears a belted navy wool coat over an ivory turtleneck, her left hand fingering the ebony violin neck while her right hand draws the wooden bow smoothly across the taut strings.\n\nMedium three-quarter shot along the carved stone balustrade with wrought-iron streetlamps receding into mist; warm amber lamplight gleams across her cheek and varnished spruce wood against cool indigo twilight.\n\nModern anime illustration with precise ink linework, clear balanced anime features, large detailed eyes with layered highlights, glossy dark hair with fine wind-swept strands, deep navy and warm honey gold.",
+      "word_count": 111,
+      "lint_rc": 0,
+      "lint_out": "[PASS] {'width': 1024, 'height': 1024, 'megapixels': 1.049, 'word_count': 111, 'paragraphs': 3, 'explicit_hands': 2}\n  WARN:  Prompt length is 111 words (>110); tightening toward 75-105 words improves anatomy adherence."
+    },
+    {
+      "id": "p04_hands_tea_ceremony",
+      "genre": "complex_hands",
+      "width": 1024,
+      "height": 1024,
+      "seed": 2026125004,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, text, logo, signature, artist name, jpeg artifact, photorealistic, real person, selfie, photograph, 3d render, extra fingers, fused fingers, missing fingers, backwards hand, extra hands, extra arms, malformed hands",
+      "diversity_rep": false,
+      "prompt": "Anime-style digital illustration of a woman ceramicist whisking green tea at a polished dark cedar counter in a quiet teahouse. Wearing an indigo linen kimono jacket with tied-back sleeves, her left palm steadies the black stoneware bowl on the wood while her right hand holds a carved bamboo whisk above frothy jade tea.\n\nHigh-angle three-quarter medium shot looking past glazed ceramic jars and a steaming iron kettle; soft diffused morning daylight through translucent shoji paper casts pale highlights across her knuckles and bowl.\n\nModern anime illustration with refined thin ink outlines, calm anime features, clear gradient eyes, neatly pinned dark hair with loose side strands, earthy cedar browns, pale shoji cream, and vivid matcha green.",
+      "word_count": 115,
+      "lint_rc": 0,
+      "lint_out": "[PASS] {'width': 1024, 'height': 1024, 'megapixels': 1.049, 'word_count': 115, 'paragraphs': 3, 'explicit_hands': 2}\n  WARN:  Prompt length is 115 words (>110); tightening toward 75-105 words improves anatomy adherence."
+    },
+    {
+      "id": "p05_hands_watchmaker",
+      "genre": "complex_hands",
+      "width": 1024,
+      "height": 1024,
+      "seed": 2026125005,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, text, logo, signature, artist name, jpeg artifact, photorealistic, real person, selfie, photograph, 3d render, extra fingers, fused fingers, missing fingers, backwards hand, extra hands, extra arms, malformed hands",
+      "diversity_rep": false,
+      "prompt": "Anime-style digital illustration of a woman watchmaker seated at a cluttered walnut workbench inside an attic workshop at dusk. Wearing a slate vest over rolled white shirtsleeves, her left hand steadies an open brass pocket watch on a green leather mat while her right hand uses fine steel tweezers on a gold gear.\n\nIntimate high-angle three-quarter shot past glass vials of springs and brass calipers; a green-shaded banker lamp casts focused warm pool lighting over her hands and face against deep twilight blue windows.\n\nModern anime illustration with crisp mechanical linework, balanced anime features, large detailed eyes behind thin wire glasses, glossy auburn hair with fine strands, deep walnut, slate blue, and glowing brass.",
+      "word_count": 114,
+      "lint_rc": 0,
+      "lint_out": "[PASS] {'width': 1024, 'height': 1024, 'megapixels': 1.049, 'word_count': 114, 'paragraphs': 3, 'explicit_hands': 2}\n  WARN:  Prompt length is 114 words (>110); tightening toward 75-105 words improves anatomy adherence."
+    },
+    {
+      "id": "p06_barefoot_veranda",
+      "genre": "barefoot_960x1440",
+      "width": 960,
+      "height": 1440,
+      "seed": 2026125006,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, text, logo, signature, artist name, jpeg artifact, photorealistic, real person, selfie, photograph, 3d render, extra fingers, fused fingers, missing fingers, backwards hand, extra hands, extra arms, malformed hands, bad feet, deformed feet, extra toes, fused toes, missing toes, twisted ankles",
+      "diversity_rep": true,
+      "prompt": "Anime-style digital illustration of a woman standing full-body barefoot on warm sunlit cedar floorboards of a traditional wooden veranda overlooking a rain-washed bamboo garden. She wears a pale wisteria-blue cotton yukata with a crimson obi sash, her right hand holding a folded paper fan at her hip while her bare feet rest naturally flat on the smooth wooden planks.\n\nFull-length vertical eye-level composition framing her head to her feet cleanly against sliding cedar doors and green garden depth; bright afternoon sunlight slants across the veranda floor in crisp geometric bands.\n\nModern theatrical anime illustration with clean linework, expressive anime face with gradient eyes, glossy dark hair pinned with a coral comb, warm honey wood, fresh bamboo green, and soft wisteria blue.",
+      "word_count": 121,
+      "lint_rc": 0,
+      "lint_out": "[PASS] {'width': 960, 'height': 1440, 'megapixels': 1.382, 'word_count': 121, 'paragraphs': 3, 'explicit_hands': 1}\n  WARN:  Prompt length is 121 words (>110); tightening toward 75-105 words improves anatomy adherence."
+    },
+    {
+      "id": "p07_barefoot_shoreline",
+      "genre": "barefoot_960x1440",
+      "width": 960,
+      "height": 1440,
+      "seed": 2026125007,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, text, logo, signature, artist name, jpeg artifact, photorealistic, real person, selfie, photograph, 3d render, extra fingers, fused fingers, missing fingers, backwards hand, extra hands, extra arms, malformed hands, bad feet, deformed feet, extra toes, fused toes, missing toes, twisted ankles",
+      "diversity_rep": false,
+      "prompt": "Anime-style digital illustration of a woman standing full-body barefoot atop wet dark basalt shoreline slabs beside shallow gleaming tidepools at sunset. She wears a wind-billowing white linen sundress with a navy ribbon sash, her right hand holding a wide woven straw hat against her skirt while her bare feet stand squarely planted on the smooth flat coastal stone.\n\nFull-length vertical slightly low-angle shot from head to feet with distant sea stacks and glowing horizon surf behind her; low apricot-gold sunset light rim-lights her dress hem and wet stone reflections.\n\nModern anime illustration with crisp delicate linework, vivid anime face with layered eye highlights, sun-streaked brown hair streaming in the sea breeze, deep basalt slate, warm peach gold, and cerulean.",
+      "word_count": 119,
+      "lint_rc": 0,
+      "lint_out": "[PASS] {'width': 960, 'height': 1440, 'megapixels': 1.382, 'word_count': 119, 'paragraphs': 3, 'explicit_hands': 1}\n  WARN:  Prompt length is 119 words (>110); tightening toward 75-105 words improves anatomy adherence."
+    },
+    {
+      "id": "p08_dual_action_duel",
+      "genre": "dual_character_action",
+      "width": 1248,
+      "height": 832,
+      "seed": 2026125008,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, text, logo, signature, artist name, jpeg artifact, photorealistic, real person, selfie, photograph, 3d render, extra fingers, fused fingers, missing fingers, backwards hand, extra hands, extra arms, malformed hands",
+      "diversity_rep": true,
+      "prompt": "Anime-style digital illustration of two women fencers clashing mid-lunge across a polished hardwood training hall. On the left, a silver-haired woman in an ivory tailored fencing jacket drives forward with her right hand extending a gleaming steel saber; on the right, a dark-haired woman in a navy jacket parries high with her right hand gripping her saber hilt as sparks glint at the crossed blades.\n\nWide dynamic low-angle Dutch-tilt action shot sweeping across chalk-dusted floorboards and tall sunlit gymnasium windows; dramatic shafts of morning sunlight backlight drifting dust and flying coat hems.\n\nModern kinetic anime illustration with bold dynamic ink strokes, sharp anime faces, vivid determined eyes, glossy streaming hair, crisp ivory and deep navy uniforms contrasted by warm sunlit amber oak.",
+      "word_count": 122,
+      "lint_rc": 0,
+      "lint_out": "[PASS] {'width': 1248, 'height': 832, 'megapixels': 1.038, 'word_count': 122, 'paragraphs': 3, 'explicit_hands': 2}\n  WARN:  Prompt length is 122 words (>110); tightening toward 75-105 words improves anatomy adherence."
+    },
+    {
+      "id": "p09_foreshortening_leap",
+      "genre": "extreme_foreshortening",
+      "width": 832,
+      "height": 1248,
+      "seed": 2026125009,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, text, logo, signature, artist name, jpeg artifact, photorealistic, real person, selfie, photograph, 3d render, extra fingers, fused fingers, missing fingers, backwards hand, extra hands, extra arms, malformed hands",
+      "diversity_rep": false,
+      "prompt": "Anime-style digital illustration of a woman aerialist swinging boldly through open air beneath a grand glass-and-iron circus dome. Wearing a crimson-and-gold trimmed sleeveless tunic and fitted shorts, her right hand grips the chalked wooden trapeze bar high overhead while her left arm reaches dynamically toward the viewer in bold aerial foreshortening, ribbon sashes trailing behind her arc.\n\nDramatic steep worm's-eye angle looking straight up through converging steel roof ribs and suspended rigging ropes; bright spotlight beams slice diagonally through theatrical haze and backlight her silhouette.\n\nModern theatrical anime illustration with confident sweeping ink lines, vivid smiling anime face, flowing amber hair with strand detail, deep indigo vault shadows punched by brilliant spotlight white and crimson.",
+      "word_count": 115,
+      "lint_rc": 0,
+      "lint_out": "[PASS] {'width': 832, 'height': 1248, 'megapixels': 1.038, 'word_count': 115, 'paragraphs': 3, 'explicit_hands': 1}\n  WARN:  Prompt length is 115 words (>110); tightening toward 75-105 words improves anatomy adherence."
+    },
+    {
+      "id": "p10_cluttered_arch_bazaar",
+      "genre": "cluttered_architecture",
+      "width": 1248,
+      "height": 832,
+      "seed": 2026125010,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, text, logo, signature, artist name, jpeg artifact, photorealistic, real person, selfie, photograph, 3d render, extra fingers, fused fingers, missing fingers, backwards hand, extra hands, extra arms, malformed hands",
+      "diversity_rep": true,
+      "prompt": "Anime-style digital illustration of a woman lantern-maker standing in the middle of a densely packed old timber market alley at nightfall. Wearing a patterned olive apron over a cream blouse, her right hand lifts a tall bamboo pole hooking a glowing vermilion paper lantern onto an overhead wire beside stacked wooden crates, spiral iron stairs, tiled overhanging balconies, and woven shop banners.\n\nWide one-point architectural perspective shot plunging down the crowded multi-story street canyon; layered warm orange lantern light spills over weathered beams and wet cobbles against deep teal evening sky.\n\nDetailed theatrical anime background-rich illustration with fine architectural ink linework, clear anime face, dark braided hair, warm vermilion and cedar amber balanced against cool twilight slate blue.",
+      "word_count": 118,
+      "lint_rc": 0,
+      "lint_out": "[PASS] {'width': 1248, 'height': 832, 'megapixels': 1.038, 'word_count': 118, 'paragraphs': 3, 'explicit_hands': 1}\n  WARN:  Prompt length is 118 words (>110); tightening toward 75-105 words improves anatomy adherence."
+    },
+    {
+      "id": "p11_chiaroscuro_forge",
+      "genre": "chiaroscuro_lighting",
+      "width": 1024,
+      "height": 1024,
+      "seed": 2026125011,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, text, logo, signature, artist name, jpeg artifact, photorealistic, real person, selfie, photograph, 3d render, extra fingers, fused fingers, missing fingers, backwards hand, extra hands, extra arms, malformed hands",
+      "diversity_rep": false,
+      "prompt": "Anime-style digital illustration of a woman swordsmith inspecting a freshly quenched steel blade inside a dark timber smithy at night. Wearing a soot-dusted indigo work jacket with rolled sleeves and heavy leather apron, her right hand holds the wrapped tang upright near eye level while her left forearm rests on the scarred iron anvil beside glowing charcoal embers.\n\nDramatic high-contrast chiaroscuro medium shot surrounded by silhouetted hanging tongs and shadowed rafters; intense molten orange hearth glow carves stark rim highlights along her cheek and polished blade against pitch darkness.\n\nModern anime illustration with bold shadow masses and crisp ink contours, focused anime eyes reflecting firelight, glossy tied-back black hair, near-black charcoal shadows sliced by fiery amber and cool blue moonlight.",
+      "word_count": 120,
+      "lint_rc": 0,
+      "lint_out": "[PASS] {'width': 1024, 'height': 1024, 'megapixels': 1.049, 'word_count': 120, 'paragraphs': 3, 'explicit_hands': 1}\n  WARN:  Prompt length is 120 words (>110); tightening toward 75-105 words improves anatomy adherence."
+    },
+    {
+      "id": "p12_photo_editorial_jazz",
+      "genre": "photo_portrait",
+      "width": 832,
+      "height": 1248,
+      "seed": 2026125012,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, signature, jpeg artifact, anime, cartoon, illustration, 3d render, plastic skin, extra fingers, fused fingers, missing fingers, malformed hands",
+      "prompt": "Candid 35mm editorial portrait photograph of an East Asian woman with windswept dark bob hair seated at a dark walnut counter inside a dimly lit vintage Tokyo jazz bar at midnight. Wearing a matte black leather jacket over a charcoal knit turtleneck, her right hand rests lightly around a cut-crystal tumbler of amber iced tea while she looks off-camera.\n\nMedium close-up shot on an 85mm f/1.8 lens with shallow depth of field; warm tungsten overhead pendant grazes her cheekbone and collarbone while cyan-magenta rain streaks blur across the street window behind hanging brass saxophones.\n\nAuthentic analog film photography with natural skin pores, subtle Kodak Portra grain, rich deep walnut shadows, crisp specular reflections on glass, zero plastic smoothing.",
+      "word_count": 118
+    },
+    {
+      "id": "p13_photo_artisan_ceramics",
+      "genre": "photo_hands",
+      "width": 1024,
+      "height": 1024,
+      "seed": 2026125013,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, signature, jpeg artifact, anime, cartoon, illustration, 3d render, plastic skin, extra fingers, fused fingers, missing fingers, malformed hands",
+      "prompt": "Documentary editorial photograph of a ceramicist shaping a wet stoneware vase on a spinning pottery wheel inside a sunlit Kyoto workshop. Wearing a faded indigo linen apron with rolled sleeves, both clay-dusted hands gently cup the rising rim of the vessel with clear natural finger placement while pale slip water drips onto the wooden splash pan.\n\nThree-quarter medium shot angled down across shelves of unfired bisque bowls receding into dusty depth; crisp morning daylight streams through shoji lattice windows, rim-lighting fine clay texture, knuckles, and floating dust motes.\n\nNatural Leica 50mm documentary photography with crisp micro-contrast on wet terracotta clay, linen weave, and authentic skin texture under warm neutral daylight.",
+      "word_count": 110
+    },
+    {
+      "id": "p14_photo_coastal_cliff",
+      "genre": "photo_landscape",
+      "width": 1248,
+      "height": 832,
+      "seed": 2026125014,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, signature, jpeg artifact, anime, cartoon, illustration, 3d render, plastic skin, extra fingers, fused fingers, missing fingers, malformed hands",
+      "prompt": "Architectural landscape photograph of a weathered white concrete lighthouse perched on dark columnar basalt sea cliffs in northern Hokkaido during crisp golden twilight. Frothing slate-blue ocean swells break sharply against wet black rocks below while a narrow gravel footpath with rusted iron railings winds up the windswept grassy ridge.\n\nWide-angle 28mm perspective from the lower cliff path looking diagonally upward toward the glass lantern room; low amber sunset light rakes horizontally across rough concrete seams, wet rock facets, and sea spray against deep cobalt storm clouds.\n\nLarge-format landscape photography with razor-sharp edge acutance, natural dynamic range, subtle atmospheric haze, and rich tonal separation between warm sunlit stone and cool shadows.",
+      "word_count": 110
+    },
+    {
+      "id": "p15_photo_watch_macro",
+      "genre": "photo_still_life",
+      "width": 1024,
+      "height": 1024,
+      "seed": 2026125015,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, signature, jpeg artifact, anime, cartoon, illustration, 3d render, plastic skin, extra fingers, fused fingers, missing fingers, malformed hands",
+      "prompt": "Commercial studio macro photograph of a vintage mechanical chronograph wristwatch resting on dark brushed slate beside a coiled brass spring and fine steel loupe. The ivory enamel dial displays crisp blued-steel hands, clean Arabic numerals, and recessed sub-dials under a subtly domed sapphire crystal catching soft window reflection.\n\nElevated 45-degree tabletop angle with precision tilt-shift focus across the dial face and knurled stainless-steel crown, foreground tools and slate grain gently falling into creamy optical bokeh; single soft directional key light from upper left with warm gold fill bounce.\n\nHigh-end editorial product photography with authentic brushed metal sheen, fine leather strap stitching, realistic micro-scratches, and deep obsidian studio shadows.",
+      "word_count": 108
+    },
+    {
+      "id": "p16_typography_bookshop_sign",
+      "genre": "typography",
+      "width": 1248,
+      "height": 832,
+      "seed": 2026125016,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, signature, jpeg artifact, anime, cartoon, illustration, 3d render, plastic skin, extra fingers, fused fingers, missing fingers, malformed hands",
+      "prompt": "Atmospheric evening street photograph of an independent corner bookshop storefront in rain-slicked Edinburgh. Above the arched forest-green timber facade hangs a weathered wooden signboard painted in crisp cream serif lettering reading 'NORTHERN STAR BOOKS', while a small glowing brass plaque beside the glass door clearly reads 'OPEN LATE'.\n\nEye-level 35mm street shot from across the wet cobblestone lane; warm golden interior window light reveals stacked hardcover volumes and a hanging paper globe lamp, casting long amber reflections across dark wet stones against deep twilight blue fog.\n\nRich cinematic street photography with sharp legible typography, raindrop texture on glass panes, authentic weathered paint grain, and balanced warm-cool color contrast.",
+      "word_count": 108
+    },
+    {
+      "id": "p17_anime_rain_shrine_katana",
+      "genre": "anime_action",
+      "width": 832,
+      "height": 1248,
+      "seed": 2026125017,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, text, logo, signature, artist name, jpeg artifact, extra fingers, fused fingers, missing fingers, backwards hand, extra hands, extra arms, malformed hands, photorealistic, real person, selfie, photograph, 3d render",
+      "prompt": "Anime-style digital illustration of a silver-haired swordswoman crouched gracefully atop a rain-slicked vermilion torii crossbar at midnight. Wearing a dark indigo pleated hakama and crimson-lined haori snapping sharply in the storm wind, her right hand grips an unsheathed steel katana reflecting cool cyan rainlight while her left hand steadies the lacquered scabbard.\n\nDramatic low-angle upward shot with glowing paper stone lanterns receding down misty mountain steps far below; sharp moonlight rim-lights her wind-blown hair strands and blade edge against deep midnight indigo storm clouds and warm amber lantern glow.\n\nModern theatrical anime key visual with crisp ink contours, refined expressive features, luminous gradient-iris eyes, layered rain motion streaks, and high-contrast cinematic atmosphere.",
+      "word_count": 112,
+      "lint_rc": 0,
+      "lint_out": "[PASS] {'width': 832, 'height': 1248, 'megapixels': 1.038, 'word_count': 112, 'paragraphs': 3, 'explicit_hands': 2}\n  WARN:  Prompt length is 112 words (>110); tightening toward 75-105 words improves anatomy adherence."
+    },
+    {
+      "id": "p18_anime_cel_rooftop_sunset",
+      "genre": "anime_scenic",
+      "width": 1248,
+      "height": 832,
+      "seed": 2026125018,
+      "loras": [],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, text, logo, signature, artist name, jpeg artifact, extra fingers, fused fingers, missing fingers, backwards hand, extra hands, extra arms, malformed hands, photorealistic, real person, selfie, photograph, 3d render",
+      "prompt": "Anime-style digital illustration of a young woman sound engineer standing beside a chain-link school rooftop fence overlooking a sprawling coastal railway town at blazing crimson sunset. Wearing an oversized cream cardigan over a navy pleated skirt with studio headphones around her neck, her left hand holds a portable field recorder aimed toward passing commuter trains while her right hand shields her eyes from low golden rays.\n\nWide cinematic 35mm-framed composition with power lines, orange train cars, and shimmering bay waters layered into hazy summer distance; fiery apricot backlighting outlines her hair and cardigan weave against cool violet shadow planes.\n\nTheatrical Japanese anime feature-film aesthetic with delicate ink linework, crisp cloud painting, expressive bright eyes, and rich Makoto-era sunset color grading.",
+      "word_count": 120,
+      "lint_rc": 0,
+      "lint_out": "[PASS] {'width': 1248, 'height': 832, 'megapixels': 1.038, 'word_count': 120, 'paragraphs': 3, 'explicit_hands': 2}\n  WARN:  Prompt length is 120 words (>110); tightening toward 75-105 words improves anatomy adherence."
+    },
+    {
+      "id": "p19_unseen_niji_observatory",
+      "genre": "unseen_lora_niji",
+      "width": 832,
+      "height": 1248,
+      "seed": 2026125019,
+      "loras": [
+        [
+          "moss\\niji_sweet_spot_moss_v2.safetensors",
+          0.85
+        ]
+      ],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, text, logo, signature, artist name, jpeg artifact, extra fingers, fused fingers, missing fingers, backwards hand, extra hands, extra arms, malformed hands, photorealistic, real person, selfie, photograph, 3d render",
+      "delta_test": true,
+      "prompt": "@NJSW33T. Semi-realistic anime digital illustration of a celestial navigator standing beneath a cracked brass-and-glass astronomical dome at midnight. Wearing a navy velvet astronomer coat trimmed with antique gold embroidery over a white ruffled collar, her right hand gently adjusts a spinning gilded armillary sphere while her left hand lifts a glowing sapphire star crystal.\n\nLow three-quarter medium shot looking upward through swirling golden starlight motes toward a deep indigo galaxy outside the dome; dramatic rim lighting traces intricate lace shadow patterns across her face, shoulders, and luminous amber eyes.\n\nHigh-craft luminous digital painting with razor-sharp foreground rendering, rich metallic highlights, shallow bokeh depth, and intense jewel-toned sapphire and gold color harmony.",
+      "word_count": 111,
+      "lint_rc": 0,
+      "lint_out": "[PASS] {'width': 832, 'height': 1248, 'megapixels': 1.038, 'word_count': 111, 'paragraphs': 3, 'explicit_hands': 2}\n  WARN:  Prompt length is 111 words (>110); tightening toward 75-105 words improves anatomy adherence."
+    },
+    {
+      "id": "p20_unseen_niji_lantern_alley",
+      "genre": "unseen_lora_niji",
+      "width": 832,
+      "height": 1248,
+      "seed": 2026125020,
+      "loras": [
+        [
+          "moss\\niji_sweet_spot_moss_v2.safetensors",
+          0.85
+        ]
+      ],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, text, logo, signature, artist name, jpeg artifact, extra fingers, fused fingers, missing fingers, backwards hand, extra hands, extra arms, malformed hands, photorealistic, real person, selfie, photograph, 3d render",
+      "delta_test": true,
+      "prompt": "@NJSW33T. Semi-realistic anime digital illustration of a courier woman pausing in a narrow rain-drenched neon alley framed by glowing crimson and teal lanterns. Wearing a cropped matte black technical jacket with amber reflective straps over a pleated charcoal skirt, she holds a clear vinyl umbrella tilted over her shoulder with her right hand while checking a holographic wrist compass with her left.\n\nDynamic slightly tilted medium-full perspective down wet stone steps reflecting cascading neon signage; vivid crimson and cyan rim light defines every raindrop and stray dark hair strand against deep shadowed timber eaves.\n\nLuminous contemporary anime illustration with emissive gem-like eyes, crisp wet fabric speculars, rich atmospheric depth, and dramatic warm-cold contrast.",
+      "word_count": 113,
+      "lint_rc": 0,
+      "lint_out": "[PASS] {'width': 832, 'height': 1248, 'megapixels': 1.038, 'word_count': 113, 'paragraphs': 3, 'explicit_hands': 1}\n  WARN:  Prompt length is 113 words (>110); tightening toward 75-105 words improves anatomy adherence."
+    },
+    {
+      "id": "p21_unseen_realism_cafe_window",
+      "genre": "unseen_lora_realism",
+      "width": 832,
+      "height": 1248,
+      "seed": 2026125021,
+      "loras": [
+        [
+          "moss\\moss_realism_enhancer_v1.safetensors",
+          0.8
+        ]
+      ],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, signature, jpeg artifact, anime, cartoon, illustration, 3d render, plastic skin, extra fingers, fused fingers, missing fingers, malformed hands",
+      "delta_test": true,
+      "prompt": "Natural 50mm documentary portrait photograph of a young woman architect sitting beside a rain-beaded cafe window in autumn Copenhagen. Wearing a thick oatmeal ribbed wool sweater and wire-rim eyeglasses, she rests her chin lightly near her left knuckles while her right hand holds a mechanical pencil poised above rolled blueprint sketches on an oak table.\n\nIntimate eye-level close-medium framing looking obliquely past ceramic espresso cups and wet glass reflections of amber streetcars outside; soft overcast north window light models natural cheekbone contour, fine freckles, and knitted wool texture.\n\nAuthentic full-frame 35mm photography with lifelike skin micro-texture, natural flyaway hair, unretouched tonal fidelity, and subtle organic film grain.",
+      "word_count": 107
+    },
+    {
+      "id": "p22_unseen_realism_greenhouse",
+      "genre": "unseen_lora_realism",
+      "width": 1248,
+      "height": 832,
+      "seed": 2026125022,
+      "loras": [
+        [
+          "moss\\moss_realism_enhancer_v1.safetensors",
+          0.8
+        ]
+      ],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, signature, jpeg artifact, anime, cartoon, illustration, 3d render, plastic skin, extra fingers, fused fingers, missing fingers, malformed hands",
+      "delta_test": true,
+      "prompt": "Cinematic editorial photograph of a botanical researcher walking down the central brick aisle of a Victorian glass conservatory filled with giant monstera leaves and hanging staghorn ferns. Wearing an olive waxed-canvas field jacket over a cream cotton shirt, she carries a leather field notebook in her left arm while parting a sunlit frond with her right hand.\n\nWide 35mm environmental portrait framed symmetrically by rusted wrought-iron arches dripping with condensation; crisp afternoon sunlight filters through misty glass panes, creating bright translucent leaf veins and dappled shadows on damp moss bricks.\n\nSharp full-frame editorial photography with authentic botanical micro-detail, honest color rendition, realistic fabric creases, and deep natural contrast.",
+      "word_count": 108
+    },
+    {
+      "id": "p23_unseen_dual_niji_sharp",
+      "genre": "unseen_dual_lora_stack",
+      "width": 832,
+      "height": 1248,
+      "seed": 2026125023,
+      "loras": [
+        [
+          "moss\\niji_sweet_spot_moss_v2.safetensors",
+          0.7
+        ],
+        [
+          "moss\\moss_sharp_details.safetensors",
+          0.55
+        ]
+      ],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, text, logo, signature, artist name, jpeg artifact, extra fingers, fused fingers, missing fingers, backwards hand, extra hands, extra arms, malformed hands, photorealistic, real person, selfie, photograph, 3d render",
+      "delta_test": true,
+      "prompt": "@NJSW33T. Sh4rpD3tails. Semi-realistic anime digital illustration of a royal clockwork fencer standing on a sunlit marble balcony above a misty clocktower city. Wearing an ivory tailcoat trimmed in crimson brocade and etched silver shoulder pauldrons, her gloved right hand holds an ornate basket-hilted rapier angled cleanly downward while her left hand steadies her fluttering velvet cape against the wind.\n\nHeroic low-angle three-quarter shot with carved limestone balustrades and giant turning brass gears receding in atmospheric haze; crisp golden morning sun carves sparkling highlights across silver filigree, brocade threads, and bright turquoise eyes.\n\nUltra-crisp contemporary anime painting with razor-clean metalwork engraving, fine fabric weave, luminous rim light, and dramatic three-layer depth.",
+      "word_count": 110,
+      "lint_rc": 0,
+      "lint_out": "[PASS] {'width': 832, 'height': 1248, 'megapixels': 1.038, 'word_count': 110, 'paragraphs': 3, 'explicit_hands': 2}"
+    },
+    {
+      "id": "p24_unseen_dual_realism_sharp",
+      "genre": "unseen_dual_lora_stack",
+      "width": 1248,
+      "height": 832,
+      "seed": 2026125024,
+      "loras": [
+        [
+          "moss\\moss_realism_enhancer_v1.safetensors",
+          0.7
+        ],
+        [
+          "moss\\moss_sharp_details.safetensors",
+          0.55
+        ]
+      ],
+      "negative": "worst quality, lowres, blurry, bad anatomy, watermark, signature, jpeg artifact, anime, cartoon, illustration, 3d render, plastic skin, extra fingers, fused fingers, missing fingers, malformed hands",
+      "delta_test": true,
+      "prompt": "Sh4rpD3tails. Editorial documentary photograph of a master luthier inspecting a hand-carved spruce cello top inside a sunlit alpine violin workshop in Cremona. Wearing a worn denim shirt and canvas apron, both hands angle the pale wood soundboard toward a tall north window while chisels, curled wood shavings, and amber varnish jars line the scarred maple workbench.\n\nMedium-wide 50mm horizontal composition with finished cellos hanging in soft bokeh along timber walls; crisp directional window light rakes across fine spruce grain lines, sawdust particles, and weathered skin texture on knuckles and forearms.\n\nRazor-sharp medium-format documentary photograph with rich tactile detail in wood grain, metal tool edges, and warm natural studio shadow roll-off.",
+      "word_count": 110,
+      "lint_rc": 0,
+      "lint_out": "[PASS] {'width': 1248, 'height': 832, 'megapixels': 1.038, 'word_count': 110, 'paragraphs': 3, 'explicit_hands': 2}"
+    }
+  ]
+}
