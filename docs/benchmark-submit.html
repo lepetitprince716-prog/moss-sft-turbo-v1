@@ -392,13 +392,7 @@ function setLanguage(en) {
   document.querySelector('h1:lang(en)').hidden = !en;
   for (const el of translations) el.textContent = t(el.dataset.zh, el.dataset.en);
   for (const el of placeholders) el.placeholder = t(el.dataset.zh, el.dataset.placeholder);
-  const jumpBar = document.querySelector('.jump');
-if (jumpBar && 'IntersectionObserver' in window) {
-  new IntersectionObserver(entries => {
-    jumpBar.classList.toggle('is-hidden', entries[0].isIntersecting);
-  }, {threshold: 0.15}).observe($('share'));
-}
-render();
+  render();
 }
 
 function setMode(full) {
@@ -406,13 +400,7 @@ function setMode(full) {
   $('quick').setAttribute('aria-pressed', !full);
   $('detailed').setAttribute('aria-pressed', full);
   document.querySelector('.modes').classList.toggle('full', full);
-  const jumpBar = document.querySelector('.jump');
-if (jumpBar && 'IntersectionObserver' in window) {
-  new IntersectionObserver(entries => {
-    jumpBar.classList.toggle('is-hidden', entries[0].isIntersecting);
-  }, {threshold: 0.15}).observe($('share'));
-}
-render();
+  render();
 }
 
 function syncCustomFields() {
@@ -581,13 +569,7 @@ form.addEventListener('input', event => {
     const match = cards.find(card => card.value === exact) || cards.at(-1);
     for (const card of cards) card.checked = !!exact && card === match;
   }
-  const jumpBar = document.querySelector('.jump');
-if (jumpBar && 'IntersectionObserver' in window) {
-  new IntersectionObserver(entries => {
-    jumpBar.classList.toggle('is-hidden', entries[0].isIntersecting);
-  }, {threshold: 0.15}).observe($('share'));
-}
-render();
+  render();
 });
 $('cards').addEventListener('click', event => {
   if (event.target.value === 'other') $('gpu').focus();
