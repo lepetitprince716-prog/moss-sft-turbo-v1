@@ -5,6 +5,7 @@
 On an NVIDIA RTX 5080 (ComfyUI 0.46.0, `1024x1024`), MOSS SFT Turbo v1 renders in **2.81 s cold / 1.64 s warm** with stock ComfyUI nodes (zero custom nodes required), cutting latency **3.55x cold / 5.50x warm** versus the 25-step INT8 teacher (`9.99 s` / `9.01 s`) and **17.57x cold / 29.03x warm** versus the 50-step BF16 reference (`49.42 s` / `47.59 s`). Pairing with the quantized W4A8 Slim text encoder drops cold latency to **2.09 s** (`4.77x` vs 25-step INT8) and peak VRAM to **11.79 GiB**.
 
 - **Interactive Showcase**: https://lepetitprince716-prog.github.io/moss-sft-turbo-v1/
+- **Community Hardware Benchmark Form (Voluntary, Quick & Detailed)**: https://lepetitprince716-prog.github.io/moss-sft-turbo-v1/benchmark-submit.html
 - **Weights (Hugging Face)**: https://huggingface.co/kefallrain/moss-sft-turbo-v1
 - **Weights (ModelScope China Mirror)**: https://modelscope.cn/models/mypr1nce/moss-sft-turbo-v1
 - **Technical Report**: [English](docs/TECH_REPORT_EN.md) | [中文](docs/TECH_REPORT_ZH.md) | [Agent Quickstart](AGENTS_QUICKSTART.md)
@@ -104,6 +105,33 @@ Key takeaways:
 - **Color and Exposure Stability**: DiffSynth shifts global lightness by `+3.77` OKLab L* (3.1x larger over-brightening than Ours 8st `+1.20`) and loses prompt details on close inspection (dropped book, extra hand on 35mm portraits, melted eye under unseen Niji v2).
 - **Texture Preservation**: Lodestones 8st DMD collapses high-frequency Laplacian energy to `0.382x` Teacher (waxy, over-smoothed skin on 35mm portraits and Realism Enhancer renders), whereas Ours retains `0.726x` at 8 steps and `0.826x` at 10 steps.
 - **Unseen LoRA Fidelity & Trade-offs**: Ours tracks unseen style LoRA response smoothly (`0.888x-0.932x` vs Teacher) without structural overshoot, while preserving `100.0%` of Teacher SigLIP 4-seed diversity (`0.0373` vs `0.0373`) and `95.5%` pixel RMSE spread (`83.2%` DINO spread; DiffSynth `96.1%` and Lodestones `95.4%` exhibit slightly higher DINO pose spread alongside weaker teacher alignment on close inspection).
+
+---
+
+## Community MOSS Checkpoint Compatibility (N=3 Cross-Genre Probe, RTX 5080)
+
+Because MOSS SFT Turbo v1 ships as an unmerged LoRA, we tested stock `UNETLoader` + `LoraLoaderModelOnly` loading directly on five popular public Civitai MOSS finetunes/merges spanning `INT8 ConvRot`, `FP8-scaled`, `clean-FP8`, and `SFT INT8` (3 matched prompts covering 35mm photography, anime/semi-real portrait, and street signage; each checkpoint scored against its **own** 25-step CFG 2.5 baseline; full machine-readable data in [benchmarks/community_compat.json](benchmarks/community_compat.json)):
+
+| Community Checkpoint | Quant Format | Own 25st Warm | Turbo 8st `@1.0` Warm (Speedup) | 8st DINO / SigLIP / dL / Lap | Turbo 10st `@1.0` (DINO / Lap) | `8st @1.15` DINO | Objective Notes |
+|---|---|---:|---:|---|---|---:|---|
+| [Dirty-Moss V3](https://civitai.com/models/3015644) | `INT8 ConvRot` | `9.99 s` | **`1.75 s`** (`5.71x`) | **`0.9250`** / `0.9702` / `+4.26` / `0.835` | `2.06 s` (**`0.9317`** / **`0.907`**) | `0.9295` | Preserves photorealism & signage; noticeable `+4.26` brighter lift vs own 25st |
+| [MOSS-Image 2.5D Anime](https://civitai.com/models/3013378) | `SFT INT8` | `9.94 s` | **`1.73 s`** (`5.75x`) | **`0.9093`** / `0.9694` / `+0.39` / `0.651` | `2.06 s` (**`0.9264`** / `0.791`) | `0.8788` | High 2.5D fidelity & low color drift (`dE 6.28`); avoid overdriving strength |
+| [Moody Moss Mix V7.2](https://civitai.com/models/3007871) | `clean-FP8` | `16.49 s` | **`2.91 s`** (`5.67x`) | `0.8564` / **`0.9794`** / `-0.38` / `0.650` | `3.42 s` (`0.8822` / `0.759`) | `0.8528` | Zero-error FP8 load; lowest exposure drift (`-0.38 dL`) |
+| [Realism By Stable Yogi v2.5](https://civitai.com/models/3014108) | `FP8-scaled` | `16.43 s` | **`2.80 s`** (`5.87x`) | `0.8224` / `0.9644` / `+0.38` / `0.538` | `3.40 s` (`0.8293` / `0.592`) | **`0.8488`** | Zero-error FP8-scaled load; `1.15` strength slightly improves alignment |
+| [MossYume v0.2](https://civitai.com/models/3050125) | `INT8 ConvRot` | `10.05 s` | **`1.69 s`** (`5.95x`) | `0.8266` / `0.9716` / `-0.16` / `0.420` | `2.09 s` (`0.8344` / `0.517`) | `0.8457` | Clean anime at 8st, but `Lap 0.420` & 1-letter sign typo at 8st; **use `10st @ 1.0`** for text |
+
+Practical findings from this probe:
+- **Zero load failures across quant formats**: All 5 checkpoints (`INT8 ConvRot`, `FP8-scaled`, `clean-FP8`, `SFT INT8`) loaded and rendered cleanly with stock ComfyUI nodes (`5.67x-5.95x` warm speedup at 8 steps).
+- **Throughput gap between INT8 ConvRot and FP8 on RTX 5080**: `INT8 ConvRot` runs in `1.69-1.75 s` warm at 8 steps versus `2.80-2.91 s` for `FP8` checkpoints (~`1.65x` faster per step).
+- **Recommended default**: Keep strength at **`1.0`** (`8` steps default, **`10` steps** for heavily stylized anime finetunes or dense signage); only raise strength toward `1.15` selectively if a heavy photorealism finetune looks slightly under-converged.
+
+---
+
+## Community Hardware Benchmark Collection (Voluntary)
+
+Hardware timings above were measured strictly on a single NVIDIA RTX 5080 16GB. If you would like to share real timings from your GPU (RTX 30/40/50 series, AMD, or Apple Silicon), we host a voluntary benchmark form with both a **15-second Quick Mode** and a **Detailed Mode** (no personal data collected; supports 1-click GitHub Issue submission or 1-click plain-text copy):
+- **Online Form**: https://lepetitprince716-prog.github.io/moss-sft-turbo-v1/benchmark-submit.html
+- **GitHub Issue Template**: https://github.com/lepetitprince716-prog/moss-sft-turbo-v1/issues/new?template=hardware-benchmark.yml
 
 ---
 

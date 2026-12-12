@@ -5,6 +5,7 @@
 在 NVIDIA RTX 5080（ComfyUI 0.46.0，`1024x1024`）上，仅用 ComfyUI 原生节点（零自定义节点）即可实现 **冷态 2.81 秒 / 温态（缓存文本编码）1.64 秒** 出图：相比 25 步 INT8 教师模型（`9.99 s` / `9.01 s`）提速 **3.55x 冷态 / 5.50x 温态**，相比 50 步 BF16 参考（`49.42 s` / `47.59 s`）提速 **17.57x 冷态 / 29.03x 温态**。搭配 W4A8 Slim 文本编码器后，冷态降至 **2.09 秒**（`4.77x`），峰值显存由 `14.83 GiB` 降至 **11.79 GiB**（显著拓宽 16 GB 级显卡余量）。
 
 - **交互式演示页**: https://lepetitprince716-prog.github.io/moss-sft-turbo-v1/
+- **社区多显卡实测填表（纯自愿 · 极速版 / 详细版）**: https://lepetitprince716-prog.github.io/moss-sft-turbo-v1/benchmark-submit.html
 - **权重下载（Hugging Face）**: https://huggingface.co/kefallrain/moss-sft-turbo-v1
 - **国内镜像（ModelScope 魔搭）**: https://modelscope.cn/models/mypr1nce/moss-sft-turbo-v1
 - **完整技术报告**: [中文报告](docs/TECH_REPORT_ZH.md) | [English Report](docs/TECH_REPORT_EN.md) | [Agent 快速接入](AGENTS_QUICKSTART.md)
@@ -97,6 +98,33 @@
 - **曝光与结构稳定**：DiffSynth 8 步存在明显过曝泛白（`dL +3.77`，为本方案 `+1.20` 的 3.1 倍），显微核查可见丢书本、35mm 人像多手以及未见 `Niji v2` 眼部融化。
 - **肤质与高频纹理**：Lodestones 8 步 DMD 的高频拉普拉斯能量跌至 `0.382x`（人像磨皮蜡化明显），本方案在 8 步与 10 步下分别保留 `0.726x` 与 `0.826x`。
 - **多样性与适用范围**：4 种子多样性测试中，本方案 8 步 SigLIP 多样性与教师完全一致（`0.0373` vs `0.0373`，`100.0%`），像素 RMSE 展开度达 `95.5%`（DINO 展开度 `83.2%`，略低于 DiffSynth `96.1%` 与 Lodestones `95.4%`，属于贴近教师构图稳定性的常见取舍）。
+
+---
+
+## 市面社区 MOSS 底模实测兼容矩阵（N=3 跨题材抽测，RTX 5080）
+
+为验证独立 LoRA 在社区微调/融合底模与不同量化格式上的实际表现，我们在 ComfyUI 0.46.0 原生节点下实测了 5 款热门公开 Civitai MOSS 底模（覆盖 `INT8 ConvRot`、`FP8-scaled`、`clean-FP8`、`SFT INT8`，共 3 组跨题材提示词：35mm 人像、二次元/半写实人像、街景英文招牌；每款底模均对照**其自身** 25 步 CFG 2.5 教师打分；完整原始数据见 [benchmarks/community_compat.json](benchmarks/community_compat.json)）：
+
+| 社区底模 | 量化格式 | 自身 25 步温态 | Turbo 8 步 `@1.0`（加速比） | 8 步 DINO / SigLIP / dL / Lap | Turbo 10 步 `@1.0`（DINO / Lap） | `8st @1.15` DINO | 客观实测说明 |
+|---|---|---:|---:|---|---|---:|---|
+| [Dirty-Moss V3](https://civitai.com/models/3015644) | `INT8 ConvRot` | `9.99 s` | **`1.75 s`**（`5.71x`） | **`0.9250`** / `0.9702` / `+4.26` / `0.835` | `2.06 s`（**`0.9317`** / **`0.907`**） | `0.9295` | 完整保留胶片写实画风与招牌文字；相对自身 25 步整体偏亮 `+4.26 dL` |
+| [MOSS-Image 2.5D Anime](https://civitai.com/models/3013378) | `SFT INT8` | `9.94 s` | **`1.73 s`**（`5.75x`） | **`0.9093`** / `0.9694` / `+0.39` / `0.651` | `2.06 s`（**`0.9264`** / `0.791`） | `0.8788` | 2.5D 风格一致度高、色差低（`dE 6.28`）；不建议超推强度 |
+| [Moody Moss Mix V7.2](https://civitai.com/models/3007871) | `clean-FP8` | `16.49 s` | **`2.91 s`**（`5.67x`） | `0.8564` / **`0.9794`** / `-0.38` / `0.650` | `3.42 s`（`0.8822` / `0.759`） | `0.8528` | 原生 FP8 零报错加载；亮度漂移最小（`-0.38 dL`） |
+| [Realism By Stable Yogi v2.5](https://civitai.com/models/3014108) | `FP8-scaled` | `16.43 s` | **`2.80 s`**（`5.87x`） | `0.8224` / `0.9644` / `+0.38` / `0.538` | `3.40 s`（`0.8293` / `0.592`） | **`0.8488`** | 原生 FP8-scaled 零报错加载；强度微调至 `1.15` 对齐度小幅提升 |
+| [MossYume v0.2](https://civitai.com/models/3050125) | `INT8 ConvRot` | `10.05 s` | **`1.69 s`**（`5.95x`） | `0.8266` / `0.9716` / `-0.16` / `0.420` | `2.09 s`（`0.8344` / `0.517`） | `0.8457` | 8 步二次元人像干净但高频锐度降至 `0.420` 且招牌有 1 字母误拼；含文字场景建议改用 **`10 步 @ 1.0`** |
+
+实测要点：
+- **跨量化零报错**：5 款社区底模（`INT8 ConvRot` / `FP8-scaled` / `clean-FP8` / `SFT INT8`）均由 ComfyUI 原生节点零报错加载，8 步温态稳定提速 **`5.67x-5.95x`**。
+- **RTX 5080 量化吞吐实测差**：同样 8 步下，`INT8 ConvRot` 底模温态 `1.69-1.75 s`，比 `FP8` 底模（`2.80-2.91 s`）快约 **`1.65x`**。
+- **参数建议**：全组优先保持强度 **`1.0`**（默认 `8` 步；二次元偏移较重或含清晰文字的底模建议 `10` 步），不要盲目把强度拉到 `1.15` 以上。
+
+---
+
+## 社区多显卡实测数据自愿征集（极速版 / 详细版）
+
+本仓库全部官方测速均仅来自单张 NVIDIA RTX 5080 16GB。欢迎其他显卡/内存配置的用户**纯自愿**分享真实跑图耗时，我们提供了支持 **15 秒极速版** 与 **详细版** 的在线填表页（不收集任何个人隐私，支持一键复制发 B 站评论区/魔搭讨论区，或一键预填 GitHub Issue）：
+- **在线填表（手机端适配）**: https://lepetitprince716-prog.github.io/moss-sft-turbo-v1/benchmark-submit.html
+- **GitHub Issue 表单**: https://github.com/lepetitprince716-prog/moss-sft-turbo-v1/issues/new?template=hardware-benchmark.yml
 
 ---
 

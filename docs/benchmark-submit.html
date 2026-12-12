@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Share a benchmark · MOSS SFT Turbo v1">分享硬件实测 · MOSS SFT Turbo v1</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    :root {
+      --tint: #edece5;
+      --field: #fffefa;
+      --radius: 5px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+    [hidden] { display: none !important }
+    .wrap { width: min(91%, 680px) }
+    button, a, .chips label { min-height: 44px; min-width: 44px; touch-action: manipulation }
+    .back, footer a { display: inline-flex; align-items: center; font-size: 14px }
+    .back { margin-left: auto; padding-right: clamp(12px, 3vw, 32px) }
+    .languages { display: flex; border-left: 1px solid var(--line); padding-left: 8px }
+    .languages button { font: 14px var(--mono); color: var(--muted) }
+    .languages [aria-pressed=true] { background: none; color: var(--red); text-decoration: underline; text-underline-offset: 5px }
+    .mast { gap: 0 }
+    main { padding-block: clamp(26px, 4vw, 60px) 40px }
+    .entry, aside, .pair label { min-width: 0 }
+    .entry .label b { color: var(--muted) }
+    h1 { font-size: clamp(32px, 9.7vw, 60px); margin: 12px 0 16px; line-height: 1.1 }
+    h1:lang(zh) { font-family: "Songti SC", "Noto Serif CJK SC", serif; font-weight: 700; letter-spacing: -.04em }
+    h1:lang(zh) em { font: inherit }
+    h1:lang(en) { font-size: clamp(29px, 8.7vw, 58px) }
+    .notice {
+      display: inline-block; padding: 8px .65em; border-radius: 22px; background: var(--tint);
+      font-size: clamp(12px, 3vw, 14px); color: #4c4b46; text-align: center; word-break: keep-all; text-wrap: balance
+    }
+    .modes {
+      position: relative; display: grid; grid-template-columns: 1fr 1fr; margin: 24px 0;
+      padding: 4px; background: #e7e6de; border-radius: 8px
+    }
+    .modes::before {
+      content: ""; position: absolute; inset: 4px auto 4px 4px; width: calc(50% - 4px);
+      border-radius: var(--radius); background: var(--ink); transition: transform .27s var(--ease)
+    }
+    .modes.full::before { transform: translateX(100%) }
+    .modes button { position: relative; font-size: clamp(13px, 3.4vw, 15px); font-weight: 580; border-radius: var(--radius) }
+    .modes [aria-pressed=true] { background: none; color: white }
+    fieldset { min-inline-size: 0; padding: 0; margin: 0; border: none }
+    fieldset + fieldset, .field, .field + fieldset { margin-top: 24px }
+    legend, .field { display: block; padding: 0; font-weight: 620; font-size: 17px }
+    legend { margin-bottom: 10px }
+    legend small { display: inline; margin-left: 5px; letter-spacing: .06em }
+    .chips { display: flex; gap: 7px; flex-wrap: wrap }
+    .chips label { position: relative; flex: 1 0 auto; max-width: 100%; scroll-margin-block: 64px }
+    input[type=radio] {
+      position: absolute; inset: 0; margin: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: pointer; font-size: 16px
+    }
+    .chips span {
+      display: flex; align-items: center; justify-content: center; min-height: 44px; height: 100%; pointer-events: none;
+      padding: 5px 10px; text-align: center; border: 1px solid var(--line); border-radius: var(--radius);
+      font-size: 14px; font-weight: 500; line-height: 1.3;
+      transition: color .15s, background-color .15s, border-color .15s, transform .14s var(--ease)
+    }
+    .chips :checked + span { background: var(--ink); border-color: var(--ink); color: white }
+    .chips :focus-visible + span { outline: 3px solid #5289ea; outline-offset: 2px }
+    #cards, .memory, #sampling, #encoder, #resolution, #base { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    #cards { grid-template-columns: repeat(6, minmax(0, 1fr)) }
+    #cards label { grid-column: span 2 }
+    #cards label:nth-child(n+7) { grid-column: span 3 }
+    #vram { grid-template-columns: repeat(12, minmax(0, 1fr)) }
+    #vram label { grid-column: span 3 }
+    #vram label:nth-child(n+5) { grid-column: span 4 }
+    #ram { grid-template-columns: 1fr 1fr 1fr 1.24fr 1fr }
+    #resolution { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+    #cards span, .memory span, #resolution span, #base span, #encoder span {
+      padding-inline: 3px; font-size: clamp(12px, 3.4vw, 14px)
+    }
+    input:not([type=radio]), textarea {
+      display: block; margin: 8px 0 0; width: 100%; min-height: 46px; padding: 10px 12px; cursor: text;
+      color: var(--ink); background: var(--field); border: 1px solid #b8b7ae; border-radius: var(--radius); scroll-margin-block: 64px;
+      font: 400 16px/1.4 Inter, sans-serif; transition: border-color .15s
+    }
+    input::placeholder, textarea::placeholder { color: #706f69; opacity: 1 }
+    textarea { resize: vertical }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14px }
+    .pair label, .field { position: relative }
+    .pair[data-other] { margin-top: 12px }
+    .unit { position: absolute; bottom: 13px; right: 12px; font: 14px var(--mono); color: var(--muted); pointer-events: none }
+    .pair input[type=number], .field input[type=number] { padding-right: 40px; font-family: var(--mono) }
+    .hint { font-size: 13px; line-height: 1.6; margin-top: 8px; color: var(--muted) }
+    #details { margin-top: 32px }
+    #details > legend { padding-top: 24px; margin-bottom: 18px; width: 100%; border-top: 1px solid var(--ink) }
+    .jump {
+      position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 2; margin: 16px 0 0; padding: 12px 16px;
+      border-radius: 12px; background: var(--ink); color: var(--paper); gap: 12px; font-size: 14px; font-weight: 550;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .18); transition: opacity .18s var(--ease), transform .18s var(--ease)
+    }
+    .jump.is-hidden { opacity: 0; pointer-events: none; transform: translateY(8px) }
+    .jump span:first-child { font: 13px var(--mono); white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+    .jump span:last-child { flex: none }
+    aside { margin-top: 24px; scroll-margin-top: 16px }
+    .comparison { padding: clamp(18px, 3vw, 28px); border-radius: 8px }
+    .comparison h2 { margin-bottom: 20px }
+    .timing {
+      display: grid; align-items: center; grid-template-columns: 74px 1fr minmax(59px, auto); gap: 12px;
+      font-size: 14px; margin-block: 12px; font-variant-numeric: tabular-nums
+    }
+    .timing output { max-width: 110px; overflow-wrap: anywhere; white-space: normal }
+    .timing:first-of-type output { color: var(--red) }
+    .rail i { transition: transform .25s var(--ease) }
+    #mine { transform: scaleX(0) }
+    #reference { background: #c4c4b9 }
+    .baseline {
+      margin-top: 20px; background: #33342f; color: #eeede5; padding: 10px 14px;
+      border-radius: 14px; font: 12px/1.65 var(--mono); display: flex; flex-wrap: wrap; gap: 4px 12px
+    }
+    .baseline span { white-space: nowrap }
+    aside .row { margin: 16px 0 8px }
+    aside .row h2 { font-size: 30px; letter-spacing: -.04em }
+    aside .row h2:lang(zh) { font-size: 23px; font-weight: 650; letter-spacing: 0 }
+    #reset { color: var(--muted); font-size: 14px; text-align: right }
+    #preview {
+      font-size: 15px; line-height: 1.7; padding: 16px 0; border-top: 1px solid var(--line);
+      white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; max-height: 32vh; overflow-y: auto
+    }
+    #preview.empty { color: var(--muted) }
+    #copy { min-height: 52px; height: auto; width: 100%; padding: 10px; font-size: 15px; background: var(--red); border-radius: var(--radius) }
+    .secondary { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 10px 0 }
+    .outline { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 8px 12px; text-align: center }
+    #manual:not([hidden]) { display: block; margin-top: 16px }
+    footer { border-top: 1px solid var(--line); flex-wrap: wrap }
+    #toast {
+      position: fixed; bottom: max(64px, 10vh); inset-inline: 0; margin: auto; width: max-content; max-width: 90%;
+      z-index: 2; background: var(--ink); color: white; font-size: 14px; padding: 12px 20px; border-radius: 24px;
+      pointer-events: none; opacity: 0; transform: translateY(8px); transition: opacity .16s, transform .22s var(--ease)
+    }
+    #toast.visible { opacity: 1; transform: translateY(0) }
+    @media (hover: hover) and (pointer: fine) {
+      .chips label:hover span, .outline:hover { border-color: var(--ink) }
+      #copy:hover { background: #a22f19 }
+      #reset:hover, .back:hover { color: var(--red) }
+    }
+    @media (min-width: 580px) {
+      #vram { grid-template-columns: repeat(7, minmax(0, 1fr)) }
+      #vram label:nth-child(n) { grid-column: span 1 }
+      #ram { grid-template-columns: repeat(5, minmax(0, 1fr)) }
+      #sampling { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+      #base { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+    }
+    @media (min-width: 700px) {
+      #cards { grid-template-columns: repeat(5, minmax(0, 1fr)) }
+      #cards label:nth-child(n) { grid-column: span 1 }
+      #cards span { font-size: 13px }
+      .jump { margin-inline: 0; padding-inline: 20px }
+    }
+    @media (min-width: 960px) {
+      .wrap { width: min(89%, 1170px) }
+      main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(352px, 1fr); gap: clamp(36px, 6vw, 88px); align-items: start }
+      aside { margin: 0 }
+      .jump { display: none }
+      #cards span { font-size: clamp(12px, 1.05vw, 14px) }
+      h1:lang(en) { font-size: clamp(40px, 4.7vw, 58px) }
+    }
+    @media (min-width: 960px) and (min-height: 800px) {
+      aside { position: sticky; top: 24px }
+      #preview { max-height: calc(100vh - 585px) }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .chips :active + span { transform: scale(.97) }
+      #details { transition: opacity .2s, transform .24s var(--ease) }
+      @starting-style { #details:not([hidden]) { opacity: 0; transform: translateY(-8px) } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, .modes::before { transition: none !important }
+    }
+  </style>
+</head>
+<body id="top">
+<header>
+  <div class="wrap row mast">
+    <a class="brand" href="index.html"><span class="mark"></span>MOSS</a>
+    <a class="back" href="index.html" data-en="← Showcase">← 返回展示页</a>
+    <div class="languages" role="group" aria-label="语言 / Language">
+      <button type="button" id="zh" aria-pressed="true">ZH</button>
+      <button type="button" id="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="entry">
+    <div class="label">MOSS SFT Turbo v1 <b>/</b> <span data-en="Community benchmark">社区硬件实测</span></div>
+    <h1 lang="zh-Hans">跑一张图要<em>几秒？</em></h1>
+    <h1 lang="en" hidden>How <em>fast</em> is your GPU?</h1>
+    <p class="notice" data-en="Voluntary · No personal data collected · For comparing GPU timings only">纯自愿填写 · 不收集任何个人隐私 · 仅用于汇总多卡真实跑图参考</p>
+    <div class="modes" role="group" aria-label="填写方式 / Report type">
+      <button id="quick" type="button" aria-pressed="true" aria-controls="details" data-en="Quick (~15 s)">极速版（约 15 秒）</button>
+      <button id="detailed" type="button" aria-pressed="false" aria-controls="details" data-en="Detailed (full setup)">详细版（完整配置）</button>
+    </div>
+    <form id="benchmark" autocomplete="off" novalidate>
+      <fieldset>
+        <legend><span data-en="Graphics card">显卡型号</span> <small>GPU</small></legend>
+        <div class="chips" id="cards"></div>
+        <input id="gpu" name="gpu" required maxlength="64" pattern=".*\S.*" aria-label="显卡型号 / GPU model"
+          placeholder="手填型号，如 RX 7900 XTX、Apple M4" data-placeholder="Type a model, e.g. RX 7900 XTX">
+      </fieldset>
+      <fieldset>
+        <legend><span data-en="Video memory">显存</span> <small>VRAM</small></legend>
+        <div class="chips memory" id="vram"></div>
+        <input name="vramCustom" data-other="vram" hidden type="number" inputmode="decimal" step="any"
+          required aria-label="显存 / VRAM (GB)" placeholder="显存容量 (GB)" data-placeholder="VRAM (GB)">
+      </fieldset>
+      <fieldset>
+        <legend><span data-en="System memory">系统内存</span> <small>RAM</small></legend>
+        <div class="chips memory" id="ram"></div>
+        <input name="ramCustom" data-other="ram" hidden type="number" inputmode="decimal" step="any"
+          required aria-label="系统内存 / RAM (GB)" placeholder="系统内存容量 (GB)" data-placeholder="RAM (GB)">
+      </fieldset>
+      <fieldset>
+        <legend data-en="Time per image">单图耗时</legend>
+        <div class="pair">
+          <label><span data-en="Warm · required">温态单图 · 必填</span>
+            <input name="warm" type="number" step="any" inputmode="decimal" placeholder="1.64" required>
+            <span class="unit">s</span>
+          </label>
+          <label><span data-en="Cold · optional">冷态首图 · 选填</span>
+            <input name="cold" type="number" step="any" inputmode="decimal" placeholder="2.81">
+            <span class="unit">s</span>
+          </label>
+        </div>
+        <p class="hint" data-en="For warm time, change only the seed. For cold time, use the first image with a new prompt.">只换种子记温态，换提示词后的第一张记冷态。</p>
+      </fieldset>
+      <fieldset>
+        <legend data-en="Additional LoRAs">是否叠挂额外 LoRA</legend>
+        <div class="chips" id="loras"></div>
+      </fieldset>
+      <fieldset>
+        <legend data-en="Base model and quantization">底模与量化</legend>
+        <div class="chips" id="base"></div>
+        <input name="modelName" data-other="base" hidden maxlength="64" aria-label="底模名称 / Model name"
+          placeholder="模型名称与量化方式（选填）" data-placeholder="Model name and quantization (optional)">
+      </fieldset>
+      <fieldset id="details" hidden disabled>
+        <legend class="label" data-en="Setup details · optional">详细配置 · 选填</legend>
+        <fieldset>
+          <legend data-en="Sampling steps and Turbo strength">采样步数与 Turbo 强度</legend>
+          <div class="chips" id="sampling"></div>
+          <div class="pair" data-other="sampling" hidden>
+            <label><span data-en="Steps">步数</span><input name="steps" type="number" inputmode="numeric" required placeholder="12"></label>
+            <label><span data-en="Strength">强度</span><input name="strength" type="number" step="any" inputmode="decimal" required placeholder="1.0"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-en="Text encoder">文本编码器</legend>
+          <div class="chips" id="encoder"></div>
+          <input name="encoderName" data-other="encoder" hidden maxlength="48" aria-label="文本编码器 / Text encoder"
+            placeholder="编码器名称（选填）" data-placeholder="Encoder name (optional)">
+        </fieldset>
+        <fieldset>
+          <legend data-en="Image resolution">出图分辨率</legend>
+          <div class="chips" id="resolution"></div>
+          <div class="pair" data-other="resolution" hidden>
+            <label><span data-en="Width (px)">宽度 (px)</span><input name="width" type="number" inputmode="numeric" required placeholder="1280"></label>
+            <label><span data-en="Height (px)">高度 (px)</span><input name="height" type="number" inputmode="numeric" required placeholder="960"></label>
+          </div>
+        </fieldset>
+        <label class="field"><span data-en="Peak VRAM">峰值显存占用</span>
+          <input name="peak" type="number" inputmode="decimal" step="any" placeholder="14.8">
+          <span class="unit">GiB</span>
+        </label>
+        <label class="field"><span data-en="Additional LoRA names and strengths">额外 LoRA 名称与权重</span>
+          <input name="loraDetails" maxlength="96" placeholder="Niji Sweet Spot v2 @ 0.85">
+        </label>
+        <fieldset>
+          <legend data-en="Operating system">操作系统</legend>
+          <div class="chips" id="os"></div>
+        </fieldset>
+        <label class="field"><span data-en="ComfyUI or Diffusers version">ComfyUI 或 Diffusers 版本</span>
+          <input name="runtime" maxlength="48" placeholder="ComfyUI 0.46.0">
+        </label>
+        <label class="field"><span data-en="Run notes and image quality">运行情况与画质反馈</span>
+          <textarea name="notes" rows="3" maxlength="240" placeholder="是否爆显存、是否开启卸载、画质如何？" data-placeholder="Out of memory? Offloading? How did the images look?"></textarea>
+        </label>
+      </fieldset>
+    </form>
+    <a class="jump row" href="#share"><span id="reading"></span><span data-en="Preview ↓">分享预览 ↓</span></a>
+  </div>
+  <aside id="share" tabindex="-1">
+    <div class="dark comparison">
+      <h2 class="label" data-en="Warm time per image">温态单图耗时</h2>
+      <div class="timing"><span data-en="Your GPU">你的显卡</span><div class="rail"><i id="mine"></i></div><output id="seconds"></output></div>
+      <div class="timing"><span>RTX 5080</span><div class="rail"><i id="reference"></i></div><output>1.64 s</output></div>
+      <div class="baseline">
+        <span data-en="Reference: RTX 5080 16GB">官方参考：RTX 5080 16GB</span>
+        <span>1024×1024</span>
+        <span data-en="Official SFT INT8">官方 SFT INT8</span>
+        <span data-en="8 steps: 1.64s warm / 2.81s cold">8 步 1.64s 温 / 2.81s 冷</span>
+        <span data-en="+W4A8 TE: 2.09s cold / 11.79 GiB">+W4A8 TE 2.09s 冷 / 11.79 GiB</span>
+      </div>
+    </div>
+    <div class="row">
+      <h2 data-en="Share your result">分享预览</h2>
+      <button type="button" id="reset" data-en="Reset">重置</button>
+    </div>
+    <p id="preview" aria-live="polite" aria-atomic="true"></p>
+    <button type="button" id="copy" class="cta" data-en="Copy for Bilibili or ModelScope">一键复制（贴 B 站评论区 / 魔搭讨论区）</button>
+    <div class="secondary">
+      <a id="github" class="outline" role="link" tabindex="0" target="_blank" rel="noopener noreferrer"><span data-en="Prefill a GitHub issue">GitHub 一键预填提交</span> ↗</a>
+      <button type="button" class="outline" id="json" data-en="Copy JSON">复制 JSON</button>
+    </div>
+    <p class="hint" data-en="GitHub issues are public and require an account. No account? Just copy the text above.">提交的 GitHub Issue 会公开，需登录 GitHub。没有账号，直接用上方的一键复制即可。</p>
+    <label id="manual" hidden><span data-en="Copy the selected text manually">请手动复制选中的内容</span><textarea readonly rows="4"></textarea></label>
+  </aside>
+</main>
+<footer class="wrap row">
+  <span class="micro">MOSS SFT Turbo v1 · Apache-2.0</span>
+  <a href="#top" data-en="Back to top ↑">回到顶部 ↑</a>
+</footer>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+
+const $ = id => document.getElementById(id);
+const form = $('benchmark');
+const details = $('details');
+const translations = [...document.querySelectorAll('[data-en]')];
+const placeholders = [...document.querySelectorAll('[data-placeholder]')];
+let english = false;
+const t = (zh, en) => english ? en : zh;
+
+const other = ['other', '其他', 'Other'];
+const custom = ['other', '自定义', 'Custom'];
+function gigabytes(value, space = ' ') {
+  return value.endsWith('+') ? value.slice(0, -1) + space + 'GB+' : value + space + 'GB';
+}
+const memory = values => [...values.map(value => [value, gigabytes(value)]), other];
+const choices = {
+  cards: [
+    'RTX 5090', 'RTX 5080', 'RTX 5070 Ti', 'RTX 4090', 'RTX 4080 / S',
+    ['RTX 4070 Ti Super', 'RTX 4070 Ti S'], 'RTX 4060 Ti 16G', 'RTX 3090', 'RTX 3060 12G',
+    ['other', '其他 / 手填', 'Other / type in']
+  ],
+  vram: memory(['8', '12', '16', '24', '32', '48+']),
+  ram: memory(['16', '32', '64', '128+']),
+  loras: [
+    ['0', '纯裸图（仅挂 Turbo LoRA）', 'Turbo LoRA only'],
+    ['1', '+1 张社区 LoRA', '+1 community LoRA'],
+    ['2+', '+2 张及以上 LoRA', '+2 or more LoRAs']
+  ],
+  base: [
+    ['Official SFT INT8 ConvRot', '官方 SFT INT8 ConvRot', 'Official SFT INT8 ConvRot'],
+    ['Official SFT BF16', '官方 SFT BF16', 'Official SFT BF16'],
+    'Dirty-Moss V3', 'Moody Moss Mix', 'Stable Yogi Realism',
+    ['other', '社区 FP8 / 其他', 'Community FP8 / other']
+  ],
+  sampling: [
+    ['8@1.0', '8 步 @ 1.0', '8 steps @ 1.0'], ['10@1.0', '10 步 @ 1.0', '10 steps @ 1.0'],
+    ['8@1.15', '8 步 @ 1.15', '8 steps @ 1.15'], custom
+  ],
+  encoder: ['BF16 Qwen3.5-9B', 'W4A8 Slim TE', 'Row-W8A16 Slim TE', ['other', 'FP8 / 其他', 'FP8 / other']],
+  resolution: ['1024×1024', '832×1248', '1248×832', '960×1440', '1440×1440', custom],
+  os: ['Windows 11', 'Windows 10', 'Linux', 'macOS']
+};
+
+for (const [name, options] of Object.entries(choices)) {
+  for (const option of options) {
+    const [value, zh, en] = Array.isArray(option) ? option : [option, option];
+    const label = document.createElement('label');
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = name;
+    radio.value = value;
+    radio.required = ['vram', 'ram', 'loras', 'base'].includes(name);
+    const caption = document.createElement('span');
+    caption.textContent = zh;
+    if (en) {
+      caption.dataset.en = en;
+      translations.push(caption);
+    }
+    label.append(radio, caption);
+    $(name).append(label);
+  }
+}
+for (const el of translations) el.dataset.zh = el.textContent;
+for (const el of placeholders) el.dataset.zh = el.placeholder;
+
+function setLanguage(en) {
+  english = en;
+  document.documentElement.lang = t('zh-Hans', 'en');
+  $('zh').setAttribute('aria-pressed', !en);
+  $('en').setAttribute('aria-pressed', en);
+  document.querySelector('h1:lang(zh)').hidden = en;
+  document.querySelector('h1:lang(en)').hidden = !en;
+  for (const el of translations) el.textContent = t(el.dataset.zh, el.dataset.en);
+  for (const el of placeholders) el.placeholder = t(el.dataset.zh, el.dataset.placeholder);
+  const jumpBar = document.querySelector('.jump');
+if (jumpBar && 'IntersectionObserver' in window) {
+  new IntersectionObserver(entries => {
+    jumpBar.classList.toggle('is-hidden', entries[0].isIntersecting);
+  }, {threshold: 0.15}).observe($('share'));
+}
+render();
+}
+
+function setMode(full) {
+  details.disabled = details.hidden = !full;
+  $('quick').setAttribute('aria-pressed', !full);
+  $('detailed').setAttribute('aria-pressed', full);
+  document.querySelector('.modes').classList.toggle('full', full);
+  const jumpBar = document.querySelector('.jump');
+if (jumpBar && 'IntersectionObserver' in window) {
+  new IntersectionObserver(entries => {
+    jumpBar.classList.toggle('is-hidden', entries[0].isIntersecting);
+  }, {threshold: 0.15}).observe($('share'));
+}
+render();
+}
+
+function syncCustomFields() {
+  for (const el of form.querySelectorAll('[data-other]')) {
+    el.hidden = form.elements[el.dataset.other].value !== 'other';
+    if (el.matches('input')) el.disabled = el.hidden;
+    else for (const input of el.querySelectorAll('input')) input.disabled = el.hidden;
+  }
+}
+
+// A disabled control keeps its value but does not belong to the current report.
+function report() {
+  const f = Object.fromEntries(new FormData(form));
+  const capacity = (value, typed) => value === 'other' ? typed : value;
+  const positive = value => Number(value) > 0 ? Number(value) : undefined;
+  const data = {
+    gpu: f.gpu.trim(),
+    vram_gb: capacity(f.vram, f.vramCustom),
+    ram_gb: capacity(f.ram, f.ramCustom),
+    warm_s: positive(f.warm),
+    cold_s: positive(f.cold),
+    extra_loras: f.loras,
+    base_model: f.base === 'other' ? f.modelName.trim() || 'Community FP8 / other' : f.base
+  };
+  if (!details.disabled) {
+    if (f.sampling) {
+      const [steps, strength] = f.sampling === 'other' ? [f.steps, f.strength] : f.sampling.split('@');
+      data.steps = positive(steps);
+      data.turbo_strength = positive(strength);
+    }
+    data.text_encoder = f.encoder === 'other' ? f.encoderName.trim() || 'FP8 / other' : f.encoder;
+    data.resolution = f.resolution === 'other' ? (f.width && f.height ? f.width + '×' + f.height : '') : f.resolution;
+    data.peak_vram_gib = positive(f.peak);
+    data.lora_details = f.loraDetails.trim();
+    data.os = f.os;
+    data.runtime = f.runtime.trim();
+    data.notes = f.notes.trim();
+  }
+  return Object.fromEntries(Object.entries(data).filter(([, value]) => value !== '' && value !== undefined));
+}
+
+function format(data) {
+  const join = (parts, separator = ' · ') => parts.filter(Boolean).join(separator);
+  const size = (gb, label) => gb && gigabytes(gb, '') + ' ' + label;
+  const memory = join([size(data.vram_gb, 'VRAM'), size(data.ram_gb, 'RAM')], ' / ');
+  const base = data.base_model?.replace(/^Official SFT /, t('官方 SFT ', 'Official SFT '))
+    .replace(/^Community FP8 \/ other$/, t('社区 FP8 / 其他', 'Community FP8 / other'));
+  const time = join([
+    data.warm_s && t('温态 ', 'Warm ') + data.warm_s + 's',
+    data.cold_s && t('冷态 ', 'Cold ') + data.cold_s + 's'
+  ], ' / ');
+  const loras = {
+    '0': t('仅挂 Turbo（无额外LoRA）', 'Turbo only'),
+    '1': t('+1 张社区 LoRA', '+1 community LoRA'),
+    '2+': t('+2 张及以上 LoRA', '+2 or more LoRAs')
+  }[data.extra_loras];
+  const title = t('【MOSS SFT Turbo v1 实测】', '[MOSS SFT Turbo v1] ');
+  if (details.disabled) return title + join([data.gpu, memory, base, time, loras], ' | ');
+
+  const strength = data.turbo_strength;
+  const sampling = join([data.steps && data.steps + t(' 步', ' steps'), Number.isInteger(strength) ? strength.toFixed(1) : strength], ' @ ');
+  const encoder = data.text_encoder === 'FP8 / other' ? t('FP8 / 其他', 'FP8 / other') : data.text_encoder;
+  const peak = data.peak_vram_gib && t('峰值显存 ', 'Peak VRAM ') + data.peak_vram_gib + ' GiB';
+  return join([
+    title.trim(), join([data.gpu, memory]), join([base, encoder && 'TE: ' + encoder]),
+    join([data.resolution, sampling]), join([time, peak]), join([loras, data.lora_details]),
+    join([data.os, data.runtime]), data.notes
+  ], '\n');
+}
+
+function issueURL(data) {
+  const url = new URL('https://github.com/lepetitprince716-prog/moss-sft-turbo-v1/issues/new');
+  const labels = {
+    gpu: 'GPU', vram_gb: 'VRAM (GB)', ram_gb: 'RAM (GB)', warm_s: 'Warm (s)', cold_s: 'Cold (s)',
+    extra_loras: 'Additional LoRAs', base_model: 'Base model', steps: 'Steps', turbo_strength: 'Turbo strength',
+    text_encoder: 'Text encoder', resolution: 'Resolution', peak_vram_gib: 'Peak VRAM (GiB)',
+    lora_details: 'LoRA names and strengths', os: 'OS', runtime: 'Runtime', notes: 'Notes'
+  };
+  const rows = Object.entries(data).map(([key, value]) =>
+    '- **' + labels[key] + '**: ' + String(value).replace(/\n/g, ' ').replace(/([\\`*_{}[\]<>])/g, '\\$1'));
+  const body = ['## MOSS SFT Turbo v1', '', ...rows, '', '```json', JSON.stringify(data), '```'];
+  url.searchParams.set('title', '[Benchmark] ' + data.gpu + ' · ' + data.warm_s + 's warm');
+  url.searchParams.set('labels', 'hardware-benchmark');
+  url.searchParams.set('body', body.join('\n'));
+  return url.href;
+}
+
+function render() {
+  syncCustomFields();
+  const data = report();
+  const warm = data.warm_s || 0;
+  const maximum = Math.max(1.64, warm);
+  $('seconds').textContent = (warm || '--') + ' s';
+  $('mine').style.transform = 'scaleX(' + warm / maximum + ')';
+  $('reference').style.transform = 'scaleX(' + 1.64 / maximum + ')';
+  $('reading').textContent = (data.gpu || 'GPU') + ' · ' + $('seconds').textContent;
+  const empty = !Object.keys(data).length;
+  $('preview').classList.toggle('empty', empty);
+  $('preview').textContent = empty
+    ? t('选好显卡，实测结果会在这里更新。', 'Select your GPU to start the preview.')
+    : format(data);
+  $('manual').hidden = true;
+  if (form.querySelector('input:invalid')) $('github').removeAttribute('href');
+  else $('github').href = issueURL(data);
+}
+
+let timer;
+function toast(message) {
+  clearTimeout(timer);
+  $('toast').textContent = message;
+  $('toast').classList.add('visible');
+  timer = setTimeout(() => $('toast').classList.remove('visible'), 2300);
+}
+
+function valid() {
+  const input = form.querySelector('input:invalid');
+  if (!input) return true;
+  const group = input.closest('fieldset');
+  const label = input.type === 'radio' ? group.querySelector('legend').textContent :
+    input.closest('label')?.firstElementChild.textContent || group.querySelector('legend').textContent;
+  const problem = input.type === 'number'
+    ? t('请输入大于 0 的' + (input.step === 'any' ? '数值' : '整数'), 'Enter a positive ' + (input.step === 'any' ? 'number' : 'integer'))
+    : t('请填写或选择', 'Select or enter a value');
+  toast(label + ' · ' + problem);
+  input.focus({preventScroll: true});
+  (input.type === 'radio' ? group : input).scrollIntoView({block: 'center'});
+  return false;
+}
+
+async function copy(asJSON) {
+  if (!valid()) return;
+  const value = asJSON ? JSON.stringify(report()) : $('preview').textContent;
+  try {
+    await navigator.clipboard.writeText(value);
+  } catch {
+    const previous = document.activeElement;
+    const area = $('manual').querySelector('textarea');
+    area.value = value;
+    $('manual').hidden = false;
+    area.focus({preventScroll: true});
+    area.select();
+    area.setSelectionRange(0, value.length);
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch {}
+    if (!copied) {
+      area.scrollIntoView({block: 'center'});
+      return;
+    }
+    $('manual').hidden = true;
+    previous.focus({preventScroll: true});
+  }
+  toast(asJSON ? t('已复制 JSON', 'JSON copied') : t('已复制实测结果', 'Result copied'));
+}
+
+for (const input of form.querySelectorAll('input[type=number]')) {
+  input.min = input.step === 'any' ? '0' : '1';
+}
+form.addEventListener('input', event => {
+  const input = event.target;
+  if (input.type === 'number') input.setCustomValidity(input.valueAsNumber === 0 ? t('请输入正数', 'Enter a positive number') : '');
+  if (input.name === 'cards') {
+    $('gpu').value = input.value === 'other' ? '' : input.value;
+  } else if (input === $('gpu')) {
+    const exact = input.value.trim();
+    const cards = [...form.elements.cards];
+    const match = cards.find(card => card.value === exact) || cards.at(-1);
+    for (const card of cards) card.checked = !!exact && card === match;
+  }
+  const jumpBar = document.querySelector('.jump');
+if (jumpBar && 'IntersectionObserver' in window) {
+  new IntersectionObserver(entries => {
+    jumpBar.classList.toggle('is-hidden', entries[0].isIntersecting);
+  }, {threshold: 0.15}).observe($('share'));
+}
+render();
+});
+$('cards').addEventListener('click', event => {
+  if (event.target.value === 'other') $('gpu').focus();
+});
+form.addEventListener('submit', event => event.preventDefault());
+$('quick').onclick = () => setMode(false);
+$('detailed').onclick = () => setMode(true);
+$('zh').onclick = () => setLanguage(false);
+$('en').onclick = () => setLanguage(true);
+$('copy').onclick = () => copy(false);
+$('json').onclick = () => copy(true);
+$('github').onclick = event => { if (!valid()) event.preventDefault(); };
+$('github').onkeydown = event => { if (event.key === 'Enter' && !$('github').href) valid(); };
+$('reset').onclick = () => {
+  form.reset();
+  for (const input of form.querySelectorAll('input[type=number]')) input.setCustomValidity('');
+  setMode(false);
+  $('quick').focus({preventScroll: true});
+  window.scrollTo(0, 0);
+  toast(t('已重置', 'Reset complete'));
+};
+const jumpBar = document.querySelector('.jump');
+if (jumpBar && 'IntersectionObserver' in window) {
+  new IntersectionObserver(entries => {
+    jumpBar.classList.toggle('is-hidden', entries[0].isIntersecting);
+  }, {threshold: 0.15}).observe($('share'));
+}
+render();
+</script>
+</body>
+</html>

@@ -7,6 +7,7 @@
   <meta name="description" content="Compare eight-step MOSS SFT Turbo with the 25-step teacher. Inspect image detail, timing and the effect of a second LoRA.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="assets/styles.css">
+  <style>a[href="benchmark-submit.html"] { display: inline-flex; align-items: center; min-height: 44px }</style>
   <script defer src="assets/data.js"></script>
   <script defer src="assets/charts.js"></script>
   <script defer src="assets/app.js"></script>
@@ -15,7 +16,7 @@
 <header>
   <div class="wrap row mast">
     <a class="brand" href="#top"><span class="mark"></span>MOSS</a>
-    <nav id="nav" aria-label="Main"><a href="#speed">Speed</a><a href="#compare">Compare</a><a href="#precision">Precision</a><a href="#stack">Stacking</a><a href="#gallery">Gallery</a></nav>
+    <nav id="nav" aria-label="Main"><a href="#speed">Speed</a><a href="#compare">Compare</a><a href="#precision">Precision</a><a href="#stack">Stacking</a><a href="#gallery">Gallery</a><a href="benchmark-submit.html">Benchmark</a></nav>
     <a class="cta small" href="#start">Quickstart <span>↘</span></a>
     <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
@@ -95,7 +96,10 @@
     </div>
   </section>
 </main>
-<footer class="wrap row"><span class="micro">MOSS SFT Turbo v1 · Apache-2.0</span><a href="#top">Back to top ↑</a></footer>
+<footer class="wrap row actions">
+  <span class="micro">MOSS SFT Turbo v1 · Apache-2.0</span>
+  <div class="actions"><a href="benchmark-submit.html">Share a benchmark</a><a href="#top">Back to top ↑</a></div>
+</footer>
 <dialog aria-label="Image viewer"><button id="close" aria-label="Close image">×</button><div id="light"></div></dialog>
 </body>
 </html>

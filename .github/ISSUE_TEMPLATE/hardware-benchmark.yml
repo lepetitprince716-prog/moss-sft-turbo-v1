@@ -1,0 +1,141 @@
+name: 硬件实测 / Hardware benchmark
+description: 分享 MOSS SFT Turbo v1 的单图耗时与配置。 Share your timings and setup.
+title: "[Benchmark] "
+labels: ["hardware-benchmark"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 极速版 / Quick report
+        自愿填写。提交后内容公开，请勿填写个人信息。
+        Participation is voluntary. This issue will be public. Leave out personal information.
+  - type: input
+    id: gpu
+    attributes:
+      label: 显卡型号 / GPU model
+      placeholder: RTX 4070 Ti Super
+    validations:
+      required: true
+  - type: input
+    id: vram
+    attributes:
+      label: 显存 / VRAM (GB)
+      placeholder: "16"
+    validations:
+      required: true
+  - type: input
+    id: ram
+    attributes:
+      label: 系统内存 / System RAM (GB)
+      placeholder: "32"
+    validations:
+      required: true
+  - type: input
+    id: warm
+    attributes:
+      label: 温态单图耗时（秒） / Warm time per image (s)
+      description: 保留提示词，只换种子。 Keep the prompt and change only the seed.
+      placeholder: "1.64"
+    validations:
+      required: true
+  - type: input
+    id: cold
+    attributes:
+      label: 冷态首图耗时（秒） / Cold time for the first image (s)
+      description: 换提示词后第一张图的耗时。 Time the first image with a new prompt.
+      placeholder: "2.81"
+    validations:
+      required: false
+  - type: dropdown
+    id: extra-loras
+    attributes:
+      label: 额外 LoRA / Additional LoRAs
+      options:
+        - 纯裸图（仅挂 Turbo LoRA） / Turbo only
+        - "+1 张社区 LoRA / One extra LoRA"
+        - "+2 张及以上 LoRA / Two or more extra LoRAs"
+    validations:
+      required: true
+  - type: dropdown
+    id: base
+    attributes:
+      label: 底模与量化 / Base model and quantization
+      options:
+        - 官方 SFT INT8 ConvRot / Official SFT INT8 ConvRot
+        - 官方 SFT BF16 / Official SFT BF16
+        - Dirty-Moss V3
+        - Moody Moss Mix
+        - Stable Yogi Realism
+        - 社区 FP8 或其他 / Community FP8 or other
+    validations:
+      required: true
+  - type: input
+    id: custom-base
+    attributes:
+      label: 其他底模名称与量化 / Other model name and quantization
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        ## 详细版（以下均选填） / Setup details (all optional)
+  - type: input
+    id: sampling
+    attributes:
+      label: 采样步数与 Turbo 强度 / Steps and Turbo strength
+      placeholder: "8 @ 1.0, 10 @ 1.0, 8 @ 1.15"
+    validations:
+      required: false
+  - type: input
+    id: encoder
+    attributes:
+      label: 文本编码器 / Text encoder
+      placeholder: BF16 Qwen3.5-9B, W4A8 Slim TE, Row-W8A16 Slim TE, FP8
+    validations:
+      required: false
+  - type: input
+    id: resolution
+    attributes:
+      label: 出图分辨率（宽 × 高） / Resolution (width × height)
+      placeholder: 1024×1024, 832×1248, 1248×832, 960×1440, 1440×1440
+    validations:
+      required: false
+  - type: input
+    id: peak-vram
+    attributes:
+      label: 峰值显存占用 / Peak VRAM (GiB)
+      placeholder: "14.8"
+    validations:
+      required: false
+  - type: input
+    id: lora-details
+    attributes:
+      label: 额外 LoRA 名称与权重 / Additional LoRA names and strengths
+      placeholder: Niji Sweet Spot v2 @ 0.85
+    validations:
+      required: false
+  - type: dropdown
+    id: os
+    attributes:
+      label: 操作系统 / Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux
+        - macOS
+    validations:
+      required: false
+  - type: input
+    id: runtime
+    attributes:
+      label: ComfyUI 或 Diffusers 版本 / ComfyUI or Diffusers version
+      placeholder: ComfyUI 0.46.0
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: 运行情况与画质反馈 / Run notes and image quality
+      description: 是否遇到显存不足？是否启用了卸载？ Any out-of-memory errors or offloading?
+    validations:
+      required: false

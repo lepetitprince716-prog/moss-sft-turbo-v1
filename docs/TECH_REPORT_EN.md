@@ -104,6 +104,20 @@ To quantify whether acceleration erodes or destabilizes unseen style LoRAs, we r
 
 On 4-seed diversity across 6 multi-genre prompts (24 images per configuration), `Ours 8st` matches Teacher SigLIP diversity identically (`0.0373` vs `0.0373`, `100.0%`) and retains `95.5%` pixel RMSE spread (`66.71` vs `69.87`) and `83.2%` DINOv2 spread (`0.1750` vs `0.2104`; `Ours 10st` reaches `98.6%` RMSE and `85.1%` DINO). Competitor 8-step adapters show wider DINO seed spread (`DiffSynth 96.1%`, `Lodestones 95.4%`), reflecting looser trajectory anchoring to the teacher distribution.
 
+### 4.3 Community MOSS Checkpoint & Quantization Compatibility (N=3 Probe)
+
+To verify transfer beyond the official SFT checkpoint, we evaluated MOSS SFT Turbo v1 directly via stock ComfyUI `UNETLoader` + `LoraLoaderModelOnly` across five widely downloaded public Civitai MOSS finetunes/merges spanning `INT8 ConvRot`, `FP8-scaled`, `clean-FP8`, and `SFT INT8` (3 matched prompts covering 35mm photography, anime/semi-real portrait, and street signage; each checkpoint scored against its own 25-step CFG 2.5 baseline; raw JSON in `benchmarks/community_compat.json`):
+
+| Community Checkpoint | Quant | Own 25st Warm | 8st `@1.0` Warm | 8st DINO / SigLIP / dL / Lap | 10st `@1.0` (DINO / Lap) | `8st @1.15` DINO |
+|---|---|---:|---:|---|---|---:|
+| Dirty-Moss V3 (`3015644`) | `INT8 ConvRot` | `9.99 s` | `1.75 s` (`5.71x`) | `0.9250` / `0.9702` / `+4.26` / `0.835` | `2.06 s` (`0.9317` / `0.907`) | `0.9295` |
+| MOSS-Image 2.5D Anime (`3013378`) | `SFT INT8` | `9.94 s` | `1.73 s` (`5.75x`) | `0.9093` / `0.9694` / `+0.39` / `0.651` | `2.06 s` (`0.9264` / `0.791`) | `0.8788` |
+| Moody Moss Mix V7.2 (`3007871`) | `clean-FP8` | `16.49 s` | `2.91 s` (`5.67x`) | `0.8564` / `0.9794` / `-0.38` / `0.650` | `3.42 s` (`0.8822` / `0.759`) | `0.8528` |
+| Realism By Stable Yogi v2.5 (`3014108`) | `FP8-scaled` | `16.43 s` | `2.80 s` (`5.87x`) | `0.8224` / `0.9644` / `+0.38` / `0.538` | `3.40 s` (`0.8293` / `0.592`) | `0.8488` |
+| MossYume v0.2 (`3050125`) | `INT8 ConvRot` | `10.05 s` | `1.69 s` (`5.95x`) | `0.8266` / `0.9716` / `-0.16` / `0.420` | `2.09 s` (`0.8344` / `0.517`) | `0.8457` |
+
+All five checkpoints loaded and rendered with zero errors (`5.67x-5.95x` warm speedup at 8 steps). Three practical caveats emerged cleanly from this probe: (1) on RTX 5080, `INT8 ConvRot` checkpoints (`1.69-1.75 s`) run roughly `1.65x` faster per step than `FP8` checkpoints (`2.80-2.91 s`); (2) `Dirty-Moss V3` shows a noticeable `+4.26` OKLab lightness lift relative to its own 25-step baseline while preserving analog skin grain and signage cleanly (`0.9317` DINOv2 / `0.907` Laplacian at 10 steps); and (3) on heavily anime-shifted `MossYume v0.2`, 8-step Laplacian energy drops to `0.420` with a 1-letter storefront sign error that resolves cleanly at `10` steps (`Lap 0.517`, exact spelling restored).
+
 ---
 
 ## 5. Limitations and Reproducibility
