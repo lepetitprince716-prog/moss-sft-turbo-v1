@@ -120,14 +120,52 @@
     aside .row h2:lang(zh) { font-size: 23px; font-weight: 650; letter-spacing: 0 }
     #reset { color: var(--muted); font-size: 14px; text-align: right }
     #preview {
-      font-size: 15px; line-height: 1.7; padding: 16px 0; border-top: 1px solid var(--line);
-      white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; max-height: 32vh; overflow-y: auto
+      font-size: 15px; line-height: 1.7; padding: 14px 0; border-top: 1px solid var(--line);
+      white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; max-height: 28vh; overflow-y: auto
     }
     #preview.empty { color: var(--muted) }
-    #copy { min-height: 52px; height: auto; width: 100%; padding: 10px; font-size: 15px; background: var(--red); border-radius: var(--radius) }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden }
+    #submit { min-height: 52px; height: auto; width: 100%; padding: 10px 14px; font-size: 15px; font-weight: 600; background: var(--red); color: white; border-radius: var(--radius) }
+    #submit:disabled { opacity: .65; cursor: progress }
+    #copy { min-height: 46px; height: auto; width: 100%; margin-top: 10px; padding: 8px 12px; font-size: 14px; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--field); color: var(--ink) }
+    .receipt { margin-top: 10px; padding: 10px 12px; border-radius: var(--radius); font-size: 13px; line-height: 1.55; background: #edf4ea; border: 1px solid #a9c5a0; color: #244721 }
+    .receipt.err { background: #faece8; border-color: #dfada2; color: #7b2212 }
     .secondary { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 10px 0 }
-    .outline { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 8px 12px; text-align: center }
+    .outline { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 8px 12px; text-align: center; border: 1px solid var(--line); border-radius: var(--radius) }
     #manual:not([hidden]) { display: block; margin-top: 16px }
+    #community { padding: 36px 0 56px; border-top: 1px solid var(--line) }
+    .comm-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px }
+    .comm-head h2 { font-size: clamp(26px, 5vw, 38px); margin-top: 8px }
+    .comm-head h2:lang(zh) { font-family: "Songti SC", "Noto Serif CJK SC", serif; font-weight: 700; letter-spacing: -.03em }
+    .comm-meta { display: flex; align-items: center; gap: 12px; font: 13px var(--mono); color: var(--muted) }
+    #refresh { padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); border-radius: var(--radius); font: 13px var(--mono); color: var(--ink) }
+    .board { border-top: 1px solid var(--ink) }
+    .board-row {
+      display: grid; grid-template-columns: minmax(0, 1.5fr) 64px 98px 78px 46px;
+      gap: 8px 12px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--line);
+      font: 13px/1.45 var(--mono); font-variant-numeric: tabular-nums
+    }
+    .board-row.head { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; padding-block: 10px }
+    .board-row.ref { background: var(--tint); padding-inline: 10px; border-radius: var(--radius); margin-top: 8px }
+    .gpu-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; min-width: 0; overflow-wrap: anywhere }
+    .gpu-base { font: 12px var(--mono); color: var(--muted); font-weight: 400; width: 100% }
+    .tag { display: inline-block; padding: 2px 6px; border-radius: 3px; font: 11px var(--mono); background: var(--red); color: white; letter-spacing: .04em }
+    .num-strong { color: var(--red); font-weight: 650 }
+    .range-sub { display: block; font-size: 11px; color: var(--muted) }
+    .board-empty { padding: 18px 4px; font-size: 14px; color: var(--muted) }
+    .recent-wrap { margin-top: 18px }
+    .recent-wrap summary { font: 13px var(--mono); color: var(--muted); padding: 8px 0 }
+    .recent-list { margin-top: 8px; border-top: 1px solid var(--line) }
+    .recent-item { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 9px 2px; border-bottom: 1px solid var(--line); font: 12px/1.5 var(--mono); color: var(--muted) }
+    .recent-item strong { color: var(--ink); font-family: Inter, sans-serif; font-size: 13px }
+    @media (max-width: 640px) {
+      .board-row.head { display: none }
+      .board-row { grid-template-columns: 1fr auto; gap: 4px 10px; padding: 12px 6px }
+      .board-row .m-sub { font-size: 12px; color: var(--muted) }
+      .board-row .m-right { text-align: right }
+      .board-row .m-warm::before { content: attr(data-warm-label) " "; font-weight: 400; color: var(--muted) }
+      .board-row .m-cold::before { content: attr(data-cold-label) " "; color: var(--muted) }
+    }
     footer { border-top: 1px solid var(--line); flex-wrap: wrap }
     #toast {
       position: fixed; bottom: max(64px, 10vh); inset-inline: 0; margin: auto; width: max-content; max-width: 90%;
@@ -136,8 +174,9 @@
     }
     #toast.visible { opacity: 1; transform: translateY(0) }
     @media (hover: hover) and (pointer: fine) {
-      .chips label:hover span, .outline:hover { border-color: var(--ink) }
-      #copy:hover { background: #a22f19 }
+      .chips label:hover span, .outline:hover, #refresh:hover { border-color: var(--ink) }
+      #submit:hover:not(:disabled) { background: #a22f19 }
+      #copy:hover { background: var(--ink); color: white }
       #reset:hover, .back:hover { color: var(--red) }
     }
     @media (min-width: 580px) {
@@ -163,7 +202,7 @@
     }
     @media (min-width: 960px) and (min-height: 800px) {
       aside { position: sticky; top: 24px }
-      #preview { max-height: calc(100vh - 585px) }
+      #preview { max-height: calc(100vh - 645px); min-height: 54px }
     }
     @media (prefers-reduced-motion: no-preference) {
       .chips :active + span { transform: scale(.97) }
@@ -197,6 +236,7 @@
       <button id="detailed" type="button" aria-pressed="false" aria-controls="details" data-en="Detailed (full setup)">详细版（完整配置）</button>
     </div>
     <form id="benchmark" autocomplete="off" novalidate>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <fieldset>
         <legend><span data-en="Graphics card">显卡型号</span> <small>GPU</small></legend>
         <div class="chips" id="cards"></div>
@@ -302,15 +342,34 @@
       <button type="button" id="reset" data-en="Reset">重置</button>
     </div>
     <p id="preview" aria-live="polite" aria-atomic="true"></p>
-    <button type="button" id="copy" class="cta" data-en="Copy for Bilibili or ModelScope">一键复制（贴 B 站评论区 / 魔搭讨论区）</button>
+    <button type="button" id="submit" class="cta" data-en="Submit directly (no login)">免登录直接提交入库</button>
+    <div id="receipt" class="receipt" role="status" hidden></div>
+    <button type="button" id="copy" data-en="Copy text (Bilibili / ModelScope)">一键复制（贴 B 站评论区 / 魔搭讨论区）</button>
     <div class="secondary">
-      <a id="github" class="outline" role="link" tabindex="0" target="_blank" rel="noopener noreferrer"><span data-en="Prefill a GitHub issue">GitHub 一键预填提交</span> ↗</a>
+      <a id="github" class="outline" role="link" tabindex="0" target="_blank" rel="noopener noreferrer"><span data-en="Prefill GitHub issue">GitHub 一键预填</span> ↗</a>
       <button type="button" class="outline" id="json" data-en="Copy JSON">复制 JSON</button>
     </div>
-    <p class="hint" data-en="GitHub issues are public and require an account. No account? Just copy the text above.">提交的 GitHub Issue 会公开，需登录 GitHub。没有账号，直接用上方的一键复制即可。</p>
+    <p class="hint" data-en="Direct submit requires no account and stores no raw IP. Copy or GitHub issue remain available anytime.">直交入库无需登录，不记录账号或明文 IP；如网络不便，随时可用上方一键复制或 GitHub 预填。</p>
     <label id="manual" hidden><span data-en="Copy the selected text manually">请手动复制选中的内容</span><textarea readonly rows="4"></textarea></label>
   </aside>
 </main>
+<section id="community" class="wrap" aria-labelledby="comm-title">
+  <div class="comm-head">
+    <div>
+      <div class="label">LIVE BENCHMARKS <b>/</b> <span data-en="Community aggregate">多卡实测汇总</span></div>
+      <h2 id="comm-title" lang="zh-Hans" data-en="Community GPU timings">社区多卡实时汇总</h2>
+    </div>
+    <div class="comm-meta">
+      <span id="comm-count" data-en="Loading…">加载中…</span>
+      <button type="button" id="refresh" data-en="Refresh">刷新</button>
+    </div>
+  </div>
+  <div id="board" class="board"></div>
+  <details id="recent-box" class="recent-wrap" hidden>
+    <summary data-en="Recent submissions">最新实测记录</summary>
+    <div id="recent-list" class="recent-list"></div>
+  </details>
+</section>
 <footer class="wrap row">
   <span class="micro">MOSS SFT Turbo v1 · Apache-2.0</span>
   <a href="#top" data-en="Back to top ↑">回到顶部 ↑</a>
@@ -386,6 +445,7 @@ for (const el of placeholders) el.dataset.zh = el.placeholder;
 function setLanguage(en) {
   english = en;
   document.documentElement.lang = t('zh-Hans', 'en');
+  $('comm-title').lang = t('zh-Hans', 'en');
   $('zh').setAttribute('aria-pressed', !en);
   $('en').setAttribute('aria-pressed', en);
   document.querySelector('h1:lang(zh)').hidden = en;
@@ -393,6 +453,8 @@ function setLanguage(en) {
   for (const el of translations) el.textContent = t(el.dataset.zh, el.dataset.en);
   for (const el of placeholders) el.placeholder = t(el.dataset.zh, el.dataset.placeholder);
   render();
+  renderBoard(lastSummary, summaryFailed);
+  renderReceipt();
 }
 
 function setMode(full) {
@@ -555,6 +617,214 @@ async function copy(asJSON) {
   toast(asJSON ? t('已复制 JSON', 'JSON copied') : t('已复制实测结果', 'Result copied'));
 }
 
+const API_BASE = typeof window.__BENCH_API_BASE === 'string'
+  ? window.__BENCH_API_BASE
+  : (location.hostname === 'moss.zzzoficial.com' || location.hostname.endsWith('.workers.dev')
+    ? ''
+    : 'https://moss.zzzoficial.com');
+
+let lastSummary = null;
+let summaryFailed = false;
+let receiptState = null;
+
+function renderReceipt() {
+  const box = $('receipt');
+  if (!receiptState) {
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  box.classList.toggle('err', receiptState.kind !== 'ok');
+  if (receiptState.kind === 'ok') {
+    box.textContent = receiptState.duplicate
+      ? t('这条实测刚刚已入库（编号 #' + receiptState.id + '），无需重复提交。', 'Already saved (#' + receiptState.id + '). No need to submit twice.')
+      : t('已入库（编号 #' + receiptState.id + '）· 下方多卡汇总已刷新，欢迎顺手复制到 B 站评论区。', 'Saved (#' + receiptState.id + ') · Community table updated below.');
+  } else if (receiptState.kind === 'rate') {
+    box.textContent = t('提交过于频繁，请稍后再试，或直接使用下方一键复制。', 'Rate limit reached. Please try again later, or use Copy below.');
+  } else if (receiptState.kind === 'bad') {
+    box.textContent = t('提交内容校验未通过：', 'Validation failed: ') + (receiptState.detail || '');
+  } else {
+    box.textContent = t('直连入库暂时不可用，可直接点下方一键复制，贴到 B 站评论区或魔搭讨论区。', 'Direct submit is temporarily unreachable. Use Copy or GitHub issue below instead.');
+  }
+}
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = text;
+  return node;
+}
+
+function renderBoard(summary, failed) {
+  const board = $('board');
+  const countEl = $('comm-count');
+  const recentBox = $('recent-box');
+  const recentList = $('recent-list');
+  board.replaceChildren();
+  recentList.replaceChildren();
+
+  const header = el('div', 'board-row head');
+  for (const label of [
+    t('显卡 / 常用底模', 'GPU / Top base'),
+    t('显存', 'VRAM'),
+    t('温态中位', 'Warm median'),
+    t('冷态中位', 'Cold median'),
+    t('样本', 'n')
+  ]) header.append(el('span', '', label));
+  board.append(header);
+
+  const refRow = el('div', 'board-row ref');
+  const refGpu = el('div', 'gpu-cell');
+  refGpu.append(el('span', '', 'RTX 5080'), el('span', 'tag', t('官方参考', 'REF')));
+  refGpu.append(el('span', 'gpu-base', t('官方 SFT INT8 · 1024×1024 · 8 步', 'Official SFT INT8 · 1024×1024 · 8 steps')));
+  const refWarm = el('span', 'num-strong m-right m-warm', '1.64 s');
+  refWarm.dataset.warmLabel = t('温', 'Warm');
+  const refCold = el('span', 'm-sub m-right m-cold', '2.81 s');
+  refCold.dataset.coldLabel = t('冷', 'Cold');
+  refRow.append(
+    refGpu,
+    el('span', 'm-sub', '16 GB'),
+    refWarm,
+    refCold,
+    el('span', 'm-sub', t('基准', 'base'))
+  );
+  board.append(refRow);
+
+  if (failed) {
+    countEl.textContent = t('离线 / 暂未连上实时库', 'Offline / live stats unavailable');
+    board.append(el('p', 'board-empty', t('当前未能拉取社区实时数据，你仍可填写上方表单并一键复制分享。', 'Could not load live community timings right now. You can still use the form and copy above.')));
+    recentBox.hidden = true;
+    return;
+  }
+  if (!summary) {
+    countEl.textContent = t('加载中…', 'Loading…');
+    recentBox.hidden = true;
+    return;
+  }
+
+  countEl.textContent = t(
+    summary.total_submissions + ' 条实测 · ' + summary.unique_gpus + ' 款显卡',
+    summary.total_submissions + ' runs · ' + summary.unique_gpus + ' GPUs'
+  );
+
+  if (!summary.gpus || !summary.gpus.length) {
+    board.append(el('p', 'board-empty', t('目前还没有社区提交，填完上方表单点免登录直接提交入库即可成为第 1 条记录。', 'No community entries yet. Submit the form above to add the first GPU timing.')));
+    recentBox.hidden = true;
+    return;
+  }
+
+  for (const item of summary.gpus) {
+    const row = el('div', 'board-row');
+    const gpuCell = el('div', 'gpu-cell');
+    gpuCell.append(el('span', '', item.gpu));
+    if (item.top_base) gpuCell.append(el('span', 'gpu-base', item.top_base));
+
+    const warmCell = el('span', 'm-right m-warm');
+    warmCell.dataset.warmLabel = t('温', 'Warm');
+    warmCell.append(el('span', 'num-strong', item.warm_median_s + ' s'));
+    if (item.count > 1 && item.warm_min_s !== null && item.warm_max_s !== null) {
+      warmCell.append(el('span', 'range-sub', item.warm_min_s + '–' + item.warm_max_s + ' s'));
+    }
+
+    const coldCell = el('span', 'm-sub m-right m-cold', item.cold_median_s !== null ? item.cold_median_s + ' s' : '-');
+    coldCell.dataset.coldLabel = t('冷', 'Cold');
+    row.append(
+      gpuCell,
+      el('span', 'm-sub', gigabytes(String(item.vram_gb))),
+      warmCell,
+      coldCell,
+      el('span', 'm-sub', 'n=' + item.count)
+    );
+    board.append(row);
+  }
+
+  if (summary.recent && summary.recent.length) {
+    recentBox.hidden = false;
+    for (const r of summary.recent.slice(0, 15)) {
+      const item = el('div', 'recent-item');
+      const left = el('span', '');
+      left.append(el('strong', '', r.gpu), ' · ' + gigabytes(String(r.vram_gb), '') + ' / ' + gigabytes(String(r.ram_gb), '') + ' · ' + r.base_model);
+      const timing = t('温 ', 'Warm ') + r.warm_s + 's' + (r.cold_s !== null && r.cold_s !== undefined ? t(' / 冷 ', ' / Cold ') + r.cold_s + 's' : '');
+      const dateStr = typeof r.created_at === 'string' ? r.created_at.slice(0, 10) : '';
+      item.append(left, el('span', '', timing + (dateStr ? ' · ' + dateStr : '')));
+      recentList.append(item);
+    }
+  } else {
+    recentBox.hidden = true;
+  }
+}
+
+async function loadSummary(bust = false) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const url = API_BASE + '/api/summary' + (bust ? '?t=' + Date.now() : '');
+    const res = await fetch(url, {cache: 'no-store', signal: controller.signal});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!data || !data.ok) throw new Error('Bad summary');
+    lastSummary = data;
+    summaryFailed = false;
+  } catch {
+    summaryFailed = true;
+  } finally {
+    clearTimeout(timeout);
+  }
+  renderBoard(lastSummary, summaryFailed);
+}
+
+async function submitLive() {
+  if (!valid()) return;
+  const btn = $('submit');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  const idleLabel = t(btn.dataset.zh, btn.dataset.en);
+  btn.textContent = t('提交中…', 'Submitting…');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  try {
+    const payload = {
+      ...report(),
+      mode: details.disabled ? 'quick' : 'detailed',
+      lang: english ? 'en' : 'zh',
+      website: form.elements.website ? form.elements.website.value : ''
+    };
+    const res = await fetch(API_BASE + '/api/submit', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    const out = await res.json().catch(() => ({}));
+    if (res.ok && out.ok) {
+      receiptState = {kind: 'ok', id: out.id || 'ok', duplicate: !!out.duplicate};
+      renderReceipt();
+      toast(out.duplicate ? t('已收到该条记录', 'Already recorded') : t('已成功入库', 'Submitted'));
+      loadSummary(true);
+    } else if (res.status === 429) {
+      receiptState = {kind: 'rate'};
+      renderReceipt();
+      toast(t('提交过于频繁，请稍后再试', 'Rate limit reached'));
+    } else if (res.status >= 400 && res.status < 500) {
+      receiptState = {kind: 'bad', detail: out.error || String(res.status)};
+      renderReceipt();
+      toast(t('请检查填写数值', 'Check input values'));
+    } else {
+      receiptState = {kind: 'err'};
+      renderReceipt();
+      toast(t('入库服务繁忙，可先一键复制', 'Server busy, use Copy below'));
+    }
+  } catch {
+    receiptState = {kind: 'err'};
+    renderReceipt();
+    toast(t('网络连接失败，可先一键复制', 'Network error, use Copy below'));
+  } finally {
+    clearTimeout(timeout);
+    btn.disabled = false;
+    btn.textContent = t(btn.dataset.zh, btn.dataset.en);
+  }
+}
+
 for (const input of form.querySelectorAll('input[type=number]')) {
   input.min = input.step === 'any' ? '0' : '1';
 }
@@ -574,18 +844,22 @@ form.addEventListener('input', event => {
 $('cards').addEventListener('click', event => {
   if (event.target.value === 'other') $('gpu').focus();
 });
-form.addEventListener('submit', event => event.preventDefault());
+form.addEventListener('submit', event => { event.preventDefault(); submitLive(); });
 $('quick').onclick = () => setMode(false);
 $('detailed').onclick = () => setMode(true);
 $('zh').onclick = () => setLanguage(false);
 $('en').onclick = () => setLanguage(true);
+$('submit').onclick = () => submitLive();
 $('copy').onclick = () => copy(false);
 $('json').onclick = () => copy(true);
+$('refresh').onclick = () => { loadSummary(true); toast(t('已刷新汇总', 'Summary refreshed')); };
 $('github').onclick = event => { if (!valid()) event.preventDefault(); };
 $('github').onkeydown = event => { if (event.key === 'Enter' && !$('github').href) valid(); };
 $('reset').onclick = () => {
   form.reset();
   for (const input of form.querySelectorAll('input[type=number]')) input.setCustomValidity('');
+  receiptState = null;
+  renderReceipt();
   setMode(false);
   $('quick').focus({preventScroll: true});
   window.scrollTo(0, 0);
@@ -598,6 +872,8 @@ if (jumpBar && 'IntersectionObserver' in window) {
   }, {threshold: 0.15}).observe($('share'));
 }
 render();
+renderBoard(null, false);
+loadSummary();
 </script>
 </body>
 </html>
