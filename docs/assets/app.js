@@ -12,8 +12,8 @@ const bf = 'ours_s950_bf16_8st';
 const int8 = 'ours_s950_int8_8st';
 const models = {
   [teacher]: 'Teacher · 25', [turbo]: 'Turbo · 8', ours_s950_10st: 'Turbo · 10',
-  [diff]: 'DiffSynth · 8', [stone]: 'Lodestones · 8', [bf]: 'Static BF16 · 8',
-  [int8]: 'Static INT8 · 8', ours_s950_w4a8_8st: 'Turbo W4A8 · 8'
+  [diff]: 'DiffSynth · 8', [stone]: 'Lodestones · 8', [bf]: 'Merged BF16 · 8',
+  [int8]: 'Merged INT8 · 8', ours_s950_w4a8_8st: 'Turbo W4A8 · 8'
 };
 const four = [teacher, turbo, diff, stone];
 
@@ -51,7 +51,7 @@ const titles = ['Midnight storm', 'Kyoto veranda', 'Glasshouse alchemist', 'Solo
   'Lighthouse lookout', 'Clockwork fencer', 'Venetian masquerade', 'The luthier'];
 
 function disclosure(item) {
-  if (item.bare) return '<span class="pill">Pure Bare</span>';
+  if (item.bare) return '<span class="pill">Turbo only</span>';
   return item.styles.map(style =>
     `<a class="pill" target="_blank" rel="noopener noreferrer" href="${style.url}">+ ${style.name} · ${style.strength} ↗</a>`).join(' ');
 }
@@ -83,7 +83,7 @@ function turn(direction) {
     btn.onclick = () => openFrame(i);
     $('pair').append(btn);
   });
-  $('pairLabel').textContent = `Pure Bare  /  ${String(pair+1).padStart(2,'0')} of ${String(pairs.length).padStart(2,'0')}`;
+  $('pairLabel').textContent = `Turbo only  /  ${String(pair+1).padStart(2,'0')} of ${String(pairs.length).padStart(2,'0')}`;
 }
 $('prev').onclick = () => turn(-1);
 $('next').onclick = () => turn(1);
@@ -135,11 +135,11 @@ $('replay').onclick = () => raceView(!animation);
 raceView(false);
 
 const cases = [
-  ['p19_unseen_niji_observatory','P19 · Niji v2', 'The observatory uses Niji Sweet Spot v2. Compare the eye behind the brass rings and the shape of the blue crystal.', [0.48, 0.34]],
-  ['p12_photo_editorial_jazz','P12 · 35mm jazz', 'At the jazz bar, compare the fingers around the glass and the grain in the shadows.', [0.56, 0.68]],
-  ['p01_portrait_amber_library','P01 · Amber library', 'The teacher holds a closed book next to an open one. The open book disappears in the DiffSynth image.', [0.50, 0.66]],
-  ['p16_typography_bookshop_sign','P16 · Street type', 'Compare the lettering above the door and the reflections on the wet street.', [0.50, 0.28]],
-  ['p06_barefoot_veranda','P06 · Barefoot veranda', 'The feet sit close to the bottom of the frame. Compare the toes against the grain of the wood.', [0.50, 0.86]]
+  ['p19_unseen_niji_observatory','Observatory', 'The observatory uses Niji Sweet Spot v2. Compare the eye behind the brass rings and the shape of the blue crystal.', [0.48, 0.34]],
+  ['p12_photo_editorial_jazz','Jazz bar', 'At the jazz bar, compare the fingers around the glass and the grain in the shadows.', [0.56, 0.68]],
+  ['p01_portrait_amber_library','Library', 'The teacher holds a closed book next to an open one. The open book disappears in the DiffSynth image.', [0.50, 0.66]],
+  ['p16_typography_bookshop_sign','Bookshop sign', 'Compare the lettering above the door and the reflections on the wet street.', [0.50, 0.28]],
+  ['p06_barefoot_veranda','Veranda', 'The feet sit close to the bottom of the frame. Compare the toes against the grain of the wood.', [0.50, 0.86]]
 ];
 const comparison = (scene, model) => `assets/img/compare/${cases[scene][0]}__${model}.webp`;
 const measures = {dinov2_cls_cos:'DINOv2', siglip2_img_cos:'SigLIP-2 image', siglip2_txt_cos:'SigLIP-2 text',
@@ -214,7 +214,7 @@ metrics(0);
 const mean = key => summary[key].mean;
 $('signal').textContent = `Across ${summary.n_quantized_projections} quantized projections, the LoRA update averages ${pct(mean('rel_delta_l2'),3)} of the weight norm. INT8 rounding error averages ${fixed(mean('quant_to_delta_ratio'))}× the update, taking the ratio at each projection first.`;
 $('erasure').textContent = `After rotation, ${pct(mean('sub_half_lsb_frac'))} of updates fall below half an INT8 step. ${pct(mean('exact_int8_match_vs_official'))} of codes match the unmodified INT8 base (weight cosine ${fixed(mean('int8_weight_cos_vs_official'),6)}). The ${pct(mean('boundary_flip_frac'))} that flip produce shot noise: the resulting change is ${fixed(mean('int8_eff_delta_over_true'))}× as large, with cosine ${fixed(mean('int8_eff_delta_cos'),3)} to the intended update.`;
-$('rounding').textContent = `BF16 stochastic rounding preserves the projection along the update (${fixed(mean('bf16_sr_signal_proj'),3)}), but adds noise in other directions. The cosine falls to ${fixed(mean('bf16_sr_delta_cos'),3)}. Both static merges are comparisons only. Applying Turbo at runtime avoids this rounding step.`;
+$('rounding').textContent = `BF16 stochastic rounding preserves the projection along the update (${fixed(mean('bf16_sr_signal_proj'),3)}), but adds noise in other directions. The cosine falls to ${fixed(mean('bf16_sr_delta_cos'),3)}. Loading Turbo as a LoRA avoids this rounding step.`;
 blockChart($('chart'), MOSS);
 let subject = 4;
 let merge = turbo;
@@ -227,12 +227,12 @@ function precision() {
   sample('example',comparison(subject,merge),`${cases[subject][1]} / ${models[merge]}`);
   $('detail').textContent = subject === 4 ? 'Compare toe outlines near the floor in the BF16 merge.' : 'Compare color speckle on the cheek in the BF16 merge.';
 }
-choices('subjects',['P06 · Veranda','P12 · Jazz'],0,i=>{subject=i?1:4;precision()});
-choices('merges',['Unmerged LoRA','Static BF16','Static INT8'],0,i=>{merge=[turbo,bf,int8][i];precision()});
+choices('subjects',['Veranda','Jazz bar'],0,i=>{subject=i?1:4;precision()});
+choices('merges',['Loaded as a LoRA','Merged into BF16','Merged into INT8'],0,i=>{merge=[turbo,bf,int8][i];precision()});
 precision();
 
-const scenes = [[cases[0][0],'P19 · Niji v2'],['p21_unseen_realism_cafe_window','P21 · Realism'],
-  ['p23_unseen_dual_niji_sharp','P23 · Niji + Sharp'],['p24_unseen_dual_realism_sharp','P24 · Realism + Sharp']];
+const scenes = [[cases[0][0],'Observatory · Niji'],['p21_unseen_realism_cafe_window','Café · Realism'],
+  ['p23_unseen_dual_niji_sharp','Niji + Sharp'],['p24_unseen_dual_realism_sharp','Realism + Sharp']];
 let styleCase = 0;
 let styleModel = turbo;
 let applied = true;
@@ -241,7 +241,7 @@ function stacking() {
   const mode = applied ? 'lora' : 'bare';
   sample('styled',`assets/img/delta/${slug}__${styleModel}__${mode}.webp`,`${name} / ${models[styleModel]} / ${applied ? '+ LoRA' : 'Bare'}`);
   const change = MOSS.response[styleModel];
-  $('ratios').innerHTML = `<h3>Style response</h3><p class="fine">Δ student / Δ teacher across all four scenes. A ratio of 1 means equal change in magnitude, not identical images.</p>` +
+  $('ratios').innerHTML = `<h3>Style response</h3><p class="fine">Δ student / Δ teacher across six prompts. A ratio of 1 means equal change in magnitude, not identical images.</p>` +
     bars(['Pixel L1','OKLab ΔE','DINOv2','SigLIP-2'],[change.l1_ratio_vs_teacher,change.dE_ratio_vs_teacher,
       change.dino_shift_ratio_vs_teacher,change.siglip_shift_ratio_vs_teacher],2,3,'×',true);
 }
@@ -270,34 +270,31 @@ function contact(filter) {
     $('grid').append(frame);
   });
 }
-choices('filters',[`All ${gallery.length}`,'Pure Bare Anime','Pure Bare 35mm Photo & Typo','+ Published Civitai LoRAs'],0,contact);
+choices('filters',[`All ${gallery.length}`,'Anime, Turbo only','Photo & type, Turbo only','With Civitai LoRAs'],0,contact);
 contact(0);
 
 function guide(zh) {
   const t = (en,cn) => zh ? cn : en;
   $('startHeading').textContent = t('Quickstart', '快速上手');
   $('guide').lang = zh ? 'zh-Hans' : 'en';
-  const copyBtn = (val) => `<button type="button" class="copy-btn" data-copy="${val}">${t('Copy','复制')}</button>`;
-  $('guide').innerHTML = `<p>${t('In ComfyUI, load MOSS Image SFT and apply the fused QKV LoRA to the model only. Keep the adapter separate from the base weights.','在 ComfyUI 中载入 MOSS Image SFT，选择合并 QKV 的 LoRA，只接模型端。推理时加载 LoRA，保留底模原始权重。')}</p>
-    <ol><li>UNETLoader <small>MOSS Image SFT</small></li><li>LoraLoaderModelOnly <small>${t('Strength','强度')} 1.0</small></li>
+  const link = (url, text) => `<a href="${url}">${text}</a>`;
+  const base = 'https://huggingface.co/Comfy-Org/MOSS-Image';
+  const readme = 'https://github.com/lepetitprince716-prog/moss-sft-turbo-v1/blob/main/' + t('README.md#quickstart', 'README.zh-CN.md#快速上手');
+  $('guide').innerHTML = `<h3>${t('Files','文件')}</h3>
+    ${table([t('File','文件'),t('Folder in ComfyUI/models','ComfyUI/models 下的目录')],[
+      [link('https://huggingface.co/kefallrain/moss-sft-turbo-v1/resolve/main/' + MOSS.files[0].file, MOSS.files[0].file) + `<small>${MOSS.files[0].size_gib} GiB</small>`,'loras'],
+      [link(base + '/resolve/main/diffusion_models/moss_image_sft_int8_convrot.safetensors','moss_image_sft_int8_convrot.safetensors'),'diffusion_models'],
+      [link(base + '/tree/main/text_encoders','qwen3.5_9b_bf16.safetensors'),'text_encoders'],
+      [link(base + '/resolve/main/vae/flux2-vae_small.safetensors','flux2-vae_small.safetensors'),'vae']])}
+    <p>${t('Then open the ' + link('https://github.com/lepetitprince716-prog/moss-sft-turbo-v1/blob/main/workflows/moss_sft_turbo_8nfe_vanilla.api.json','8-step workflow') + ' in ComfyUI. The ' + link(readme,'README') + ' has the other workflows.',
+      '然后在 ComfyUI 里打开' + link('https://github.com/lepetitprince716-prog/moss-sft-turbo-v1/blob/main/workflows/moss_sft_turbo_8nfe_vanilla.api.json','8 步工作流') + '。其他工作流见 ' + link(readme,'README') + '。')}</p>
+    <h3>${t('Settings','参数')}</h3>
+    <ol><li>UNETLoader <small>MOSS-Image-SFT</small></li><li>LoraLoaderModelOnly <small>${t('Strength','强度')} 1.0</small></li>
     <li>ModelSamplingAuraFlow <small>Shift 5.0</small></li><li>Euler · Simple <small>8 ${t('steps','步')} · CFG 1.0 · SLG ${t('off','关闭')}</small></li></ol>
-    <h3>${t('Unmerged LoRAs','独立加载的 LoRA')}</h3>
-    ${table([t('File','文件'),t('Bytes','字节'),'SHA-256'],MOSS.files.map((file,i)=>
-      [`<strong>${i?'Diffusers / PEFT':t('ComfyUI · Recommended','ComfyUI · 推荐')}</strong><div class="copy-row"><code>${file.file}</code>${copyBtn(file.file)}</div>`,
-      `${file.bytes}<small>${file.size_gib} GiB</small>`,`<div class="copy-row"><code>${file.sha256}</code>${copyBtn(file.sha256)}</div>`]))}
-    <p class="fine">${t('ComfyUI uses rank 256/768 block-diagonal fused QKV. The rank 256 split version has 256 adapters. Both represent the same update (RMSE 0.0).','ComfyUI 版用分块对角结构合并 QKV，秩为 256/768。分离版含 256 个秩为 256 的适配器。两者的权重增量相同，RMSE 为 0.0。')}</p>
     <h3>${t('Time by resolution','各分辨率耗时')}</h3>
-    <p>${t('Cold / warm in seconds. This sweep ran separately from the speed race.','单位为秒，依次为冷启动和热运行。分辨率测试和上方计时对比分开测量。')}</p>
+    <p>${t('Seconds with a new prompt / with the same prompt. Measured in a separate run from the race above.','单位为秒，前一个是换新提示词，后一个是提示词不变。这组测试与上面的计时分开跑。')}</p>
     ${table([t('Pixels','分辨率'),t('Teacher · 25','教师 · 25 步'),'Turbo · 8','W4A8 TE · 8'],MOSS.resolution.map(r=>[r.size,...[r.teacher,r.turbo,r.slim].map(pair=>pair.map(v=>fixed(v)).join(' / '))]))}
     <p class="fine">${MOSS.hardware}</p>`;
-  for (const btn of $('guide').querySelectorAll('.copy-btn')) {
-    btn.onclick = () => {
-      const orig = btn.textContent;
-      if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copy).catch(() => {});
-      btn.textContent = t('Copied', '已复制');
-      setTimeout(() => { btn.textContent = orig; }, 1200);
-    };
-  }
 }
 choices('language',['EN','中文'],0,guide);
 guide(false);
