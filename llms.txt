@@ -1,24 +1,27 @@
 # MOSS SFT Turbo v1
 
-> 8-step CFG-free acceleration LoRA for the 5B MOSS SFT diffusion transformer (Apache-2.0). Ships only unmerged LoRAs to avoid Sub-LSB static-merge quantization erasure.
+> A LoRA that makes MOSS-Image-SFT images in 8 steps instead of 25, for ComfyUI. Apache-2.0.
 
-## Key Resources
-- [README (English)](README.md): Quickstart, RTX 5080 benchmarks, N=24 blind evaluation, and Sub-LSB quantization analysis.
-- [README (Chinese)](README.zh-CN.md): Chinese guide and verified benchmarks.
-- [Agent Quickstart](AGENTS_QUICKSTART.md): Runtime invariants, SHA-256 checksums, and minimal ComfyUI API caller.
-- [Technical Report (EN)](docs/TECH_REPORT_EN.md): 3-stage distillation recipe, 42-layer Sub-LSB INT8/BF16 quantization erasure proof, and 8-way N=24 competitor benchmark.
-- [Technical Report (ZH)](docs/TECH_REPORT_ZH.md): Full Chinese technical report.
-- [Vanilla 8-Step Workflow](workflows/moss_sft_turbo_8nfe_vanilla.api.json): Zero-custom-node ComfyUI API graph (2.81 s cold / 1.64 s warm on RTX 5080).
-- [Vanilla 10-Step Workflow](workflows/moss_sft_turbo_10nfe_vanilla.api.json): High-detail 10-step API graph (3.22 s cold / 2.04 s warm).
-- [W4A8 Slim TE Fast Stack](workflows/moss_sft_turbo_8nfe_w4a8_slim.api.json): 2.09 s cold / 11.79 GiB peak VRAM.
-- [Dual Community LoRA Stack](workflows/moss_sft_turbo_8nfe_dual_lora.api.json): 3 stacked LoRAs at 1.63 s warm (+0.00 s overhead).
-- [Weights on Hugging Face](https://huggingface.co/kefallrain/moss-sft-turbo-v1): ComfyUI Fused-QKV LoRA (1.48 GiB) and Diffusers Split-QKV LoRA (1.11 GiB).
-- [China Mirror on ModelScope](https://modelscope.cn/models/mypr1nce/moss-sft-turbo-v1): Identical SHA-256 verified weights.
+## Use it
+- [Agent quickstart](AGENTS_QUICKSTART.md): files, settings and a Python caller for the ComfyUI API.
+- [README](README.md): quickstart, community checkpoints, comparison and limitations.
+- [README in Chinese](README.zh-CN.md)
+- [Weights on Hugging Face](https://huggingface.co/kefallrain/moss-sft-turbo-v1)
+- [Weights on ModelScope](https://modelscope.cn/models/mypr1nce/moss-sft-turbo-v1)
 
-## Mandatory Inference Parameters
-- steps: 8 (default) or 10 (high detail)
-- cfg: 1.0 (no SkipLayerGuidance)
+## Workflows (no custom nodes)
+- [8 steps](workflows/moss_sft_turbo_8nfe_vanilla.api.json)
+- [10 steps](workflows/moss_sft_turbo_10nfe_vanilla.api.json)
+- [8 steps with two style LoRAs](workflows/moss_sft_turbo_8nfe_dual_lora.api.json)
+
+## Settings
+- LoRA strength: 1.0
+- steps: 8, or 10 for more detail
+- cfg: 1.0, no SkipLayerGuidance
 - sampler: euler
 - scheduler: simple
 - ModelSamplingAuraFlow shift: 5.0
-- SFT checkpoints and SFT-trained community LoRAs only (never apply to MOSS-Image-Base)
+- MOSS-Image-SFT checkpoints and LoRAs only, not MOSS-Image-Base
+
+## Background
+- [Technical report](docs/TECH_REPORT_EN.md), [in Chinese](docs/TECH_REPORT_ZH.md)
