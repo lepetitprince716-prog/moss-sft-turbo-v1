@@ -230,7 +230,7 @@
     <div class="label">MOSS SFT Turbo v1 <b>/</b> <span data-en="Community benchmark">社区硬件实测</span></div>
     <h1 lang="zh-Hans">跑一张图要<em>几秒？</em></h1>
     <h1 lang="en" hidden>How <em>fast</em> is your GPU?</h1>
-    <p class="notice" data-en="Voluntary · No personal data collected · For comparing GPU timings only">纯自愿填写 · 不收集任何个人隐私 · 仅用于汇总多卡真实跑图参考</p>
+    <p class="notice" data-en="Voluntary · Sends your answers and the page language · Results are public">自愿填写 · 发送你的答案和页面语言 · 结果会公开</p>
     <div class="modes" role="group" aria-label="填写方式 / Report type">
       <button id="quick" type="button" aria-pressed="true" aria-controls="details" data-en="Quick (~15 s)">极速版（约 15 秒）</button>
       <button id="detailed" type="button" aria-pressed="false" aria-controls="details" data-en="Detailed (full setup)">详细版（完整配置）</button>
@@ -342,14 +342,14 @@
       <button type="button" id="reset" data-en="Reset">重置</button>
     </div>
     <p id="preview" aria-live="polite" aria-atomic="true"></p>
-    <button type="button" id="submit" class="cta" data-en="Submit directly (no login)">免登录直接提交入库</button>
+    <button type="button" id="submit" class="cta" data-en="Submit (no login)">提交（不用登录）</button>
     <div id="receipt" class="receipt" role="status" hidden></div>
     <button type="button" id="copy" data-en="Copy text (Bilibili / ModelScope)">一键复制（贴 B 站评论区 / 魔搭讨论区）</button>
     <div class="secondary">
       <a id="github" class="outline" role="link" tabindex="0" target="_blank" rel="noopener noreferrer"><span data-en="Prefill GitHub issue">GitHub 一键预填</span> ↗</a>
       <button type="button" class="outline" id="json" data-en="Copy JSON">复制 JSON</button>
     </div>
-    <p class="hint" data-en="Direct submit requires no account and stores no raw IP. Copy or GitHub issue remain available anytime.">直交入库无需登录，不记录账号或明文 IP；如网络不便，随时可用上方一键复制或 GitHub 预填。</p>
+    <p class="hint" data-en="Submitting sends these fields to the author's server, and the timing appears in the public table below. No account is needed, and your IP address is not stored in plain text. You can also copy the text or open a GitHub issue.">提交后，这些内容会发到作者的服务器，耗时会出现在下面的公开汇总表里。不需要账号，不保存明文 IP。也可以复制文字，或者发 GitHub issue。</p>
     <label id="manual" hidden><span data-en="Copy the selected text manually">请手动复制选中的内容</span><textarea readonly rows="4"></textarea></label>
   </aside>
 </main>
@@ -708,7 +708,7 @@ function renderBoard(summary, failed) {
   );
 
   if (!summary.gpus || !summary.gpus.length) {
-    board.append(el('p', 'board-empty', t('目前还没有社区提交，填完上方表单点免登录直接提交入库即可成为第 1 条记录。', 'No community entries yet. Submit the form above to add the first GPU timing.')));
+    board.append(el('p', 'board-empty', t('目前还没有社区提交，填完上面的表单并提交，就是第 1 条记录。', 'No community entries yet. Submit the form above to add the first GPU timing.')));
     recentBox.hidden = true;
     return;
   }

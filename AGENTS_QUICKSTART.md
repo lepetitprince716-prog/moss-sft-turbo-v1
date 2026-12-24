@@ -1,37 +1,39 @@
-# MOSS SFT Turbo v1: Agent & Automation Quickstart
+# MOSS SFT Turbo v1: quickstart for agents and scripts
 
-Machine-readable integration guide for coding agents, ComfyUI API runners, and automated rendering pipelines.
+How to download MOSS SFT Turbo v1 and call it through the ComfyUI API. No custom nodes are needed. Use ComfyUI 0.46 or later.
 
-## Hard Runtime Invariants
+## Files
 
-| Parameter | Required Value | Notes |
+| File | From | Folder |
 |---|---|---|
-| Base Checkpoint Family | Official MOSS SFT (INT8 ConvRot or BF16) | Never apply to `MOSS-Image-Base` |
-| Turbo LoRA (ComfyUI) | `moss_sft_turbo_v1_comfy_fused_qkv.safetensors` | Strength `1.0`, via `LoraLoaderModelOnly` |
-| Turbo LoRA (Diffusers/PEFT) | `moss_sft_turbo_v1_split_qkv.safetensors` | Strength `1.0`, 256 split Q/K/V/O/FFN adapters |
-| Steps | `8` (default) or `10` (high-detail) | 8 NFE or 10 NFE total |
-| CFG Scale | `1.0` | Use `BasicGuider` (negative prompt ignored) |
-| Sampler / Scheduler | `euler` / `simple` | Do not use AB2, TCFG, or DPM-SDE |
-| Flow Shift | `5.0` | `ModelSamplingAuraFlow(shift=5.0, sampling="flow")` |
-| SkipLayerGuidance | Disabled (`OFF`) | Guidance is already distilled into the LoRA |
-| Additional Community LoRAs | Stack after Turbo LoRA | Zero warm latency overhead up to 3 total LoRAs (`1.63 s` on RTX 5080) |
+| `moss_sft_turbo_v1_comfy_fused_qkv.safetensors` (1.48 GiB), Turbo LoRA | [kefallrain/moss-sft-turbo-v1](https://huggingface.co/kefallrain/moss-sft-turbo-v1) | `ComfyUI/models/loras/` |
+| `moss_image_sft_int8_convrot.safetensors`, base model | [Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_int8_convrot.safetensors) | `ComfyUI/models/diffusion_models/` |
+| `qwen3.5_9b_bf16.safetensors`, text encoder | [Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image/tree/main/text_encoders) | `ComfyUI/models/text_encoders/` |
+| `flux2-vae_small.safetensors`, VAE | [Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/vae/flux2-vae_small.safetensors) | `ComfyUI/models/vae/` |
 
-## Verified Artifacts (SHA-256)
+```bash
+hf download kefallrain/moss-sft-turbo-v1 moss_sft_turbo_v1_comfy_fused_qkv.safetensors --local-dir ComfyUI/models/loras
 
-```json
-{
-  "moss_sft_turbo_v1_comfy_fused_qkv.safetensors": {
-    "bytes": 1590653336,
-    "sha256": "62528076f280bde52211d93c26a01da179dbca3e4df6b42b5dc372f923d8a65a"
-  },
-  "moss_sft_turbo_v1_split_qkv.safetensors": {
-    "bytes": 1194320168,
-    "sha256": "ebd81f70c4b866c60a915b3518e2b3cb4b9fc44bb7854680d2412864b29f118f"
-  }
-}
+# or from ModelScope
+modelscope download --model mypr1nce/moss-sft-turbo-v1 moss_sft_turbo_v1_comfy_fused_qkv.safetensors --local_dir ComfyUI/models/loras
 ```
 
-## Minimal Zero-Dependency Python Caller (ComfyUI API)
+Checksums are in [SHA256SUMS.json](SHA256SUMS.json).
+
+## Settings
+
+- Base model: MOSS-Image-SFT, not MOSS-Image-Base
+- Turbo LoRA: `LoraLoaderModelOnly`, strength 1.0
+- Steps: 8, or 10 for more detail
+- CFG: 1.0 with `BasicGuider`; the negative prompt is not used
+- Sampler and scheduler: `euler`, `simple`. Do not use AB2, TCFG or DPM-SDE
+- `ModelSamplingAuraFlow(shift=5.0, sampling="flow")`
+- No `SkipLayerGuidance`
+- Style LoRAs: trained on MOSS-Image-SFT, one `LoraLoaderModelOnly` each, after the Turbo LoRA
+
+## Python caller
+
+Run this from the root of this repository. It uses the standard library only.
 
 ```python
 import json, urllib.request
@@ -39,11 +41,10 @@ from pathlib import Path
 
 COMFY_URL = "http://127.0.0.1:8188"
 graph = json.loads(Path("workflows/moss_sft_turbo_8nfe_vanilla.api.json").read_text())
-# Update positive prompt text (node "6") and seed (node "8") as needed
 for node in graph.values():
-    if node.get("_meta", {}).get("title") == "PosEncode":
+    if node["_meta"]["title"] == "PosEncode":
         node["inputs"]["text"] = "Candid 35mm editorial portrait of a watchmaker in warm workshop light."
-    if node.get("_meta", {}).get("title") == "Noise":
+    if node["_meta"]["title"] == "Noise":
         node["inputs"]["noise_seed"] = 42
 
 req = urllib.request.Request(
@@ -54,12 +55,4 @@ req = urllib.request.Request(
 print(json.loads(urllib.request.urlopen(req).read()))
 ```
 
-## Download CLI (Hugging Face / ModelScope)
-
-```bash
-# Hugging Face (ComfyUI primary file)
-hf download kefallrain/moss-sft-turbo-v1 moss_sft_turbo_v1_comfy_fused_qkv.safetensors --local-dir ./loras
-
-# ModelScope (China mirror)
-modelscope download --model mypr1nce/moss-sft-turbo-v1 moss_sft_turbo_v1_comfy_fused_qkv.safetensors --local_dir ./loras
-```
+It prints the `prompt_id`. The image is saved in ComfyUI's output folder.

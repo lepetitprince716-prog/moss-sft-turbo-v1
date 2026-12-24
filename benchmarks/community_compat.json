@@ -1,5 +1,5 @@
 {
-  "suite": "MOSS SFT Turbo v1 \u2014 Community MOSS Checkpoint Compatibility Probe (N=3 Cross-Genre)",
+  "suite": "MOSS SFT Turbo v1 on five community checkpoints, 3 prompts",
   "hardware": "NVIDIA RTX 5080 16GB, ComfyUI 0.46.0, stock UNETLoader + LoraLoaderModelOnly",
   "prompts": [
     "p12_photo_editorial_jazz (832x1248)",
@@ -48,7 +48,7 @@
           "lap_ratio": 0.967
         }
       },
-      "notes": "Preserves native analog photorealism and signage; +4.26 OKLab dL brighter lift vs 25st teacher. 10st reaches 0.9317 DINOv2 and 0.907 Laplacian ratio."
+      "notes": "Keeps the photographic look and the sign text. Images come out brighter than its own 25-step images (+4.26 OKLab dL)."
     },
     {
       "slug": "moss_25d_anime_sft_int8",
@@ -90,7 +90,7 @@
           "lap_ratio": 0.88
         }
       },
-      "notes": "High fidelity across 2.5D shading and typography (+0.39 OKLab dL); 10st reaches 0.9264 DINOv2 and 0.791 Laplacian ratio."
+      "notes": "Close to its own 25-step images in shading and lettering. Strength 1.15 makes it worse."
     },
     {
       "slug": "moody_moss_v72_fp8",
@@ -132,7 +132,7 @@
           "lap_ratio": 0.661
         }
       },
-      "notes": "Zero-error FP8 loading with highest SigLIP-2 similarity (0.9794) and near-zero lightness shift (-0.38 dL); FP8 runs ~1.65x slower than INT8 ConvRot on RTX 5080."
+      "notes": "FP8 loads without errors. FP8 runs about 1.65x slower than INT8 ConvRot on RTX 5080."
     },
     {
       "slug": "stable_yogi_v25_fp8",
@@ -174,7 +174,7 @@
           "lap_ratio": 0.603
         }
       },
-      "notes": "Zero-error FP8-scaled loading preserving semi-real/35mm look (+0.38 dL); raising strength to 1.15 modestly lifts DINOv2 (0.8224 -> 0.8488) while keeping 8st speed."
+      "notes": "FP8-scaled loads without errors. Strength 1.15 brings it closer to its own 25-step images (DINOv2 0.8224 to 0.8488)."
     },
     {
       "slug": "mossyume_v02_int8",
@@ -216,7 +216,7 @@
           "lap_ratio": 0.479
         }
       },
-      "notes": "Clean 2D anime portraits at 8st, but high-frequency Laplacian drops to 0.420 with a 1-letter storefront sign typo at 8st; 10st restores signage spelling cleanly and lifts Lap to 0.517."
+      "notes": "Clean anime portraits at 8 steps, but one wrong letter on a shop sign. 10 steps spell it correctly."
     }
   ]
 }

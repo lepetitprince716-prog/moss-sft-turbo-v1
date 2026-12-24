@@ -29,7 +29,7 @@
       <p>An eight-step acceleration LoRA for MOSS Image SFT. From anime key art to 35mm portraits, with no extra style weights.</p>
       <div class="actions"><button class="cta" id="play"><i class="play"></i>Run speed race</button>
       <a class="link" href="#gallery">View gallery <span>↓</span></a></div>
-      <p class="hero-stats">2.81 s cold · 1.64 s warm · 8 steps · 11.79 GiB VRAM (W4A8 TE)</p>
+      <p class="hero-stats">8 steps · 2.81 s with a new prompt · 1.64 s with the same prompt · RTX 5080</p>
     </div>
     <figure>
       <div class="diptych" id="pair"></div>
@@ -49,9 +49,9 @@
       <div>
         <div class="row toolbar"><div id="temps" class="tabs"></div><button id="replay" class="link">Start race ↗</button></div>
         <div id="tracks"></div>
-        <p class="fine">Real-time replay of end-to-end timings at 1024 × 1024. The sample appears when Turbo finishes.</p>
+        <p class="fine">Real-time replay of whole-image timings at 1024 × 1024. Cold means a new prompt, warm means the same prompt with a new seed. The sample appears when Turbo finishes.</p>
       </div>
-      <figure id="print"><div><img alt="A ceramicist shaping a vase"></div><figcaption class="micro">Pure Bare · Turbo</figcaption></figure>
+      <figure id="print"><div><img alt="A ceramicist shaping a vase"></div><figcaption class="micro">Turbo only</figcaption></figure>
     </div>
   </section>
   <section class="wrap" id="compare">
@@ -64,7 +64,7 @@
     <details><summary>All metrics and 95% confidence intervals</summary><div id="metrics"></div></details>
   </section>
   <section class="wrap" id="precision">
-    <div class="intro"><div><div class="label">Sub-LSB quantization</div><h2>Why keep it separate?</h2></div>
+    <div class="intro"><div><div class="label">Merging</div><h2>Why load it as a LoRA?</h2></div>
     <p id="signal"></p></div>
     <div id="chart"></div>
     <div class="split">
@@ -75,8 +75,8 @@
     </div>
   </section>
   <section class="wrap" id="stack">
-    <div class="intro"><div><div class="label">Unseen style LoRAs</div><h2>Adding a style</h2></div>
-      <p>These styles were held out of training. Compare each image with and without the extra LoRA, then check how much the image changed relative to the teacher.</p></div>
+    <div class="intro"><div><div class="label">Style LoRAs</div><h2>Adding a style</h2></div>
+      <p>These styles were not used in training. Compare each image with and without the extra LoRA, then check how much the image changed relative to the teacher.</p></div>
     <div id="scenes" class="tabs"></div>
     <div class="split stacker">
       <div><div id="styles" class="tabs"></div><button class="photo" id="styled" aria-label="Enlarge style comparison"></button></div>
@@ -86,7 +86,7 @@
   </section>
   <section class="wrap" id="gallery">
     <div class="intro"><div><div class="label">Image gallery</div><h2>Contact sheet</h2></div>
-      <p>Pure Bare uses Turbo alone. Each additional style links to its Civitai version and lists the strength used. Open a frame for its prompt and seed.</p></div>
+      <p>“Turbo only” images use no other LoRA. Each additional style links to its Civitai version and lists the strength used. Open a frame for its prompt and seed.</p></div>
     <div id="filters" class="tabs"></div><div id="grid"></div>
   </section>
   <section id="start" class="dark">

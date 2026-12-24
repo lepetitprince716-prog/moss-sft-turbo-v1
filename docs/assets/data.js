@@ -144,17 +144,7 @@ const MOSS = {
   "files": [
     {
       "file": "moss_sft_turbo_v1_comfy_fused_qkv.safetensors",
-      "sha256": "62528076f280bde52211d93c26a01da179dbca3e4df6b42b5dc372f923d8a65a",
-      "bytes": 1590653336,
-      "size_gib": 1.48,
-      "role": "Primary ComfyUI LoRA (rank 256/768 block-diagonal fused QKV, exact 0.0 RMSE vs split-QKV)"
-    },
-    {
-      "file": "moss_sft_turbo_v1_split_qkv.safetensors",
-      "sha256": "ebd81f70c4b866c60a915b3518e2b3cb4b9fc44bb7854680d2412864b29f118f",
-      "bytes": 1194320168,
-      "size_gib": 1.11,
-      "role": "Diffusers / PEFT native Split-QKV LoRA (rank 256, 256 adapters across 42 DiT blocks)"
+      "size_gib": 1.48
     }
   ],
   "n": 24,
